@@ -55,6 +55,11 @@ header{display:flex;align-items:center;justify-content:space-between;padding:0 1
 .preset[data-p="duotone"]{background:linear-gradient(135deg,#003049,#fcbf49)}
 .preset[data-p="glow"]{background:linear-gradient(135deg,#ffe066,#ff69b4,#ffd700)}
 .preset[data-p="dramatic"]{background:linear-gradient(135deg,#1a1a1a,#8b0000)}
+  .preset[data-p="geometric"]{background:linear-gradient(135deg,#d9b44a,#0b7b6f,#173f6b,#b52f4f)}
+  .preset[data-p="artdeco"]{background:linear-gradient(135deg,#050505,#d6b05f,#0b6f68,#203d63,#9b2947)}
+  .preset[data-p="artdecopro"]{background:linear-gradient(135deg,#050505 0 24%,#e2bd6b 24% 39%,#0a746b 39% 57%,#1d4168 57% 74%,#a52f4d 74%)}
+  .preset[data-p="facefacet"]{background:linear-gradient(135deg,#151515,#575757,#e8e8e8,#888,#222)}
+.preset[data-p="vitral"]{background:linear-gradient(135deg,#0f7a6c,#1c4a86,#a3263f,#d6ae58)}
 .preset:hover{filter:brightness(1.15)}
 .preset.active{outline:2px solid var(--accent);outline-offset:0}
 .toolgrid,.paintgrid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
@@ -131,6 +136,11 @@ input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
             <button class="preset" data-p="duotone" aria-pressed="false">Duotone</button>
             <button class="preset" data-p="glow" aria-pressed="false">Glow</button>
             <button class="preset" data-p="dramatic" aria-pressed="false">Dramático</button>
+            <button class="preset" data-p="geometric" aria-pressed="false">💎 Geométrico</button>
+            <button class="preset" data-p="artdeco" aria-pressed="false">✦ Art Déco</button>
+            <button class="preset" data-p="artdecopro" aria-pressed="false">✦ Art Déco Pro</button>
+            <button class="preset" data-p="facefacet" aria-pressed="false">◆ Facetado Total</button>
+            <button class="preset" data-p="vitral" aria-pressed="false">✦ Vitral Art Déco</button>
           </div>
         </section>
         <section class="section">
@@ -167,6 +177,14 @@ input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
           <p class="hint">Clique no fundo da imagem para removê-lo. Funciona melhor com fundos uniformes (branco, verde, céu).</p>
         </section>
 
+        <section class="section">
+          <div class="title">Desfocar fundo</div>
+          <button class="btn" id="bgBlurBtn" style="width:100%">🌫 Selecionar fundo</button>
+          <div class="control"><div class="head"><label for="bgBlur">Intensidade</label><output id="bgBlurOut" for="bgBlur">30 px</output></div><input id="bgBlur" type="range" min="1" max="120" value="30"></div>
+          <div class="control"><div class="head"><label for="bgBlurTol">Tolerância</label><output id="bgBlurTolOut" for="bgBlurTol">30</output></div><input id="bgBlurTol" type="range" min="0" max="100" value="30"></div>
+          <div class="row" style="margin-top:8px"><button class="btn primary" id="bgBlurApply" style="flex:1">Aplicar</button><button class="btn" id="bgBlurCancel" style="flex:1">Cancelar</button></div>
+          <p class="hint">Clique em uma área do fundo. Depois mova a intensidade para visualizar em tempo real.</p>
+        </section>
         <section class="section">
           <div class="title">Pintura</div>
           <div class="paintgrid" role="toolbar" aria-label="Ferramentas de pintura">
@@ -249,6 +267,47 @@ input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
             <input id="smooth" type="range" min="0" max="100" value="0">
           </div>
         </section>
+                <section class="section">
+          <div class="title">Retrato geométrico</div>
+          <label class="toggle" for="geometric">Ativar <input id="geometric" type="checkbox"></label>
+          <div class="control"><div class="head"><label for="geoSize">Tamanho das facetas</label><output id="geoSizeOut">32 px</output></div><input id="geoSize" type="range" min="12" max="90" value="32"></div>
+          <div class="control"><div class="head"><label for="geoColors">Quantidade de cores</label><output id="geoColorsOut">10</output></div><input id="geoColors" type="range" min="4" max="24" value="10"></div>
+          <div class="control"><div class="head"><label for="geoLines">Contornos</label><output id="geoLinesOut">55%</output></div><input id="geoLines" type="range" min="0" max="100" value="55"></div>
+          <div class="control"><div class="head"><label for="geoSat">Cores vibrantes</label><output id="geoSatOut">135%</output></div><input id="geoSat" type="range" min="70" max="220" value="135"></div>
+          <div class="control"><div class="head"><label for="geoIrregular">Irregularidade</label><output id="geoIrregularOut">45%</output></div><input id="geoIrregular" type="range" min="0" max="100" value="45"></div>
+          <p class="hint">Cria facetas triangulares coloridas inspiradas no estilo geométrico da referência.</p>
+        </section>
+<section class="section">
+          <div class="title">Art Déco ilustrado</div>
+          <label class="toggle" for="artdeco">Ativar <input id="artdeco" type="checkbox"></label>
+          <div class="control"><div class="head"><label for="decoColors">Cores chapadas</label><output id="decoColorsOut">8</output></div><input id="decoColors" type="range" min="4" max="18" value="8"></div>
+          <div class="control"><div class="head"><label for="decoEdges">Contorno escuro</label><output id="decoEdgesOut">78%</output></div><input id="decoEdges" type="range" min="0" max="100" value="78"></div>
+          <div class="control"><div class="head"><label for="decoGold">Dourado</label><output id="decoGoldOut">58%</output></div><input id="decoGold" type="range" min="0" max="100" value="58"></div>
+          <div class="control"><div class="head"><label for="decoFacet">Facetas</label><output id="decoFacetOut">38%</output></div><input id="decoFacet" type="range" min="0" max="100" value="38"></div>
+          <div class="control"><div class="head"><label for="decoTexture">Textura</label><output id="decoTextureOut">16%</output></div><input id="decoTexture" type="range" min="0" max="60" value="16"></div>
+          <div class="control"><div class="head"><label for="decoFidelity">Fidelidade ao retrato</label><output id="decoFidelityOut">72%</output></div><input id="decoFidelity" type="range" min="20" max="100" value="72"></div>
+          <div class="control"><div class="head"><label for="decoShadow">Sombras geométricas</label><output id="decoShadowOut">62%</output></div><input id="decoShadow" type="range" min="0" max="100" value="62"></div>
+          <div class="control"><div class="head"><label for="decoClean">Limpeza de planos</label><output id="decoCleanOut">66%</output></div><input id="decoClean" type="range" min="0" max="100" value="66"></div>
+          <p class="hint">Art Déco mantém o efeito anterior. Art Déco Pro usa planos maiores, paleta mais controlada, sombras angulares e dourado mais seletivo.</p>
+        </section>
+        <section class="section">
+          <div class="title">Facetado Total</div>
+          <label class="toggle" for="facefacet">Ativar <input id="facefacet" type="checkbox"></label>
+          <button class="btn primary" id="faceFacetRun" style="width:100%">◆ Aplicar facetado na foto inteira</button>
+          <div class="control"><div class="head"><label for="facetDetail">Tamanho máximo das facetas</label><output id="facetDetailOut">50 px</output></div><input id="facetDetail" type="range" min="20" max="200" value="50"></div>
+          <div class="control"><div class="head"><label for="facetAdapt">Detalhe nos traços</label><output id="facetAdaptOut">70%</output></div><input id="facetAdapt" type="range" min="0" max="100" value="70"></div>
+          <div class="control"><div class="head"><label for="facetRelief">Relevo (sombreamento)</label><output id="facetReliefOut">60%</output></div><input id="facetRelief" type="range" min="0" max="100" value="60"></div>
+          <div class="control"><div class="head"><label for="facetContrast">Contraste dos planos</label><output id="facetContrastOut">70%</output></div><input id="facetContrast" type="range" min="0" max="100" value="70"></div>
+          <div class="control"><div class="head"><label for="facetVar">Variação entre planos</label><output id="facetVarOut">40%</output></div><input id="facetVar" type="range" min="0" max="100" value="40"></div>
+          <div class="control"><div class="head"><label for="facetLevels">Níveis de tom</label><output id="facetLevelsOut">12</output></div><input id="facetLevels" type="range" min="2" max="24" value="12"></div>
+          <div class="control"><div class="head"><label for="facetOutline">Contorno escuro</label><output id="facetOutlineOut">78%</output></div><input id="facetOutline" type="range" min="0" max="100" value="78"></div>
+          <label class="toggle" for="facetMono">Tons de cinza <input id="facetMono" type="checkbox"></label>
+          <div class="control"><div class="head"><label for="facetJewel">Cores de joia nas sombras</label><output id="facetJewelOut">0%</output></div><input id="facetJewel" type="range" min="0" max="100" value="0"></div>
+          <div class="control"><div class="head"><label for="facetGold">Folha de ouro</label><output id="facetGoldOut">0%</output></div><input id="facetGold" type="range" min="0" max="100" value="0"></div>
+          <label class="toggle" for="facetGoldLine">Contorno dourado <input id="facetGoldLine" type="checkbox"></label>
+          <label class="toggle" for="facetFrame">Moldura Art Déco <input id="facetFrame" type="checkbox"></label>
+          <p class="hint" id="facetStatus">As facetas seguem os traços do rosto (olhos, boca, contorno) e ficam maiores no fundo, com sombreamento por plano.</p>
+        </section>
         <section class="section">
           <div class="title">Exportação</div>
           <div class="row">
@@ -305,13 +364,18 @@ input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
     ['crackle', 'Craquelê', 0, 100, 0, '%'],
     ['vignette', 'Vinheta', 0, 100, 0, '%'],
     ['hue', 'Matiz', 0, 360, 0, '°'],
-    ['invert', 'Inverter', 0, 100, 0, '%']
+    ['invert', 'Inverter', 0, 100, 0, '%'],
+    ['mosaic', 'Mosaico', 0, 100, 0, '%']
   ];
 
   const defaultState = () => {
     const s = {};
     defs.forEach(([id, , , , val]) => s[id] = val);
     s.cartoon = false; s.edges = 0; s.colors = 0; s.smooth = 0;
+    s.geometric = false; s.geoSize = 32; s.geoColors = 10; s.geoLines = 55; s.geoSat = 135; s.geoIrregular = 45;
+    s.artdeco=false;s.decoColors=8;s.decoEdges=78;s.decoGold=58;s.decoFacet=38;s.decoTexture=16;
+    s.artdecoPro=false;s.decoFidelity=72;s.decoShadow=62;s.decoClean=66;
+    s.facefacet=false;s.facetDetail=50;s.facetAdapt=70;s.facetRelief=60;s.facetContrast=70;s.facetVar=40;s.facetLevels=12;s.facetOutline=78;s.facetMono=false;s.facetJewel=0;s.facetGold=0;s.facetGoldLine=false;s.facetFrame=false;
     return s;
   };
 
@@ -348,6 +412,9 @@ input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
   let dragDepth = 0;
   let colorHistory = [];
   let state = defaultState();
+  let bgBlurSelection = null;
+  let bgBlurBase = null;
+  let bgBlurRAF = 0;
 
   // ---- Sliders de ajuste ----
   $('#adjustments').innerHTML = defs.map(([id, n, min, max, val, u]) => `
@@ -489,6 +556,23 @@ input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
       if (el) el.value = state[id];
     });
     const c = $('#cartoon'); if (c) c.checked = state.cartoon;
+    const g = $('#geometric'); if (g) g.checked = !!state.geometric;
+    ['geoSize','geoColors','geoLines','geoSat','geoIrregular'].forEach(id => { const el=$('#'+id); if(el) el.value=state[id]; });
+    if ($('#geoSizeOut')) $('#geoSizeOut').value = state.geoSize + ' px';
+    if ($('#geoColorsOut')) $('#geoColorsOut').value = state.geoColors;
+    if ($('#geoLinesOut')) $('#geoLinesOut').value = state.geoLines + '%';
+    if ($('#geoSatOut')) $('#geoSatOut').value = state.geoSat + '%';
+    if ($('#geoIrregularOut')) $('#geoIrregularOut').value = state.geoIrregular + '%';
+    const ad=$('#artdeco');if(ad)ad.checked=!!state.artdeco;
+    ['decoColors','decoEdges','decoGold','decoFacet','decoTexture'].forEach(id=>{const el=$('#'+id);if(el)el.value=state[id]});
+    if($('#decoColorsOut'))$('#decoColorsOut').value=state.decoColors;
+    ['decoEdges','decoGold','decoFacet','decoTexture'].forEach(id=>{const o=$('#'+id+'Out');if(o)o.value=state[id]+'%'});
+    ['decoFidelity','decoShadow','decoClean'].forEach(id=>{const el=$('#'+id),o=$('#'+id+'Out');if(el)el.value=state[id];if(o)o.value=state[id]+'%'});
+    const ff=$('#facefacet');if(ff)ff.checked=!!state.facefacet;
+    const fm=$('#facetMono');if(fm)fm.checked=!!state.facetMono;
+    ['facetGoldLine','facetFrame'].forEach(id=>{const el=$('#'+id);if(el)el.checked=!!state[id]});
+    [['facetJewel','%'],['facetGold','%']].forEach(([id,u])=>{const el=$('#'+id),o=$('#'+id+'Out');if(el)el.value=state[id];if(o)o.value=state[id]+u});
+    [['facetDetail',' px'],['facetAdapt','%'],['facetRelief','%'],['facetContrast','%'],['facetVar','%'],['facetLevels',''],['facetOutline','%']].forEach(([id,u])=>{const el=$('#'+id),o=$('#'+id+'Out');if(el)el.value=state[id];if(o)o.value=state[id]+u});
     $('#edgesOut').value = state.edges + '%';
     $('#colorsOut').value = state.colors;
     $('#smoothOut').value = state.smooth + '%';
@@ -503,6 +587,8 @@ input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
         opacity: $('#opacity').value,
         tol: +$('#tol').value,
         bgTol: +$('#bgTol').value,
+        bgBlur: +$('#bgBlur').value,
+        bgBlurTol: +$('#bgBlurTol').value,
         format: $('#format').value,
         quality: $('#quality').value
       }));
@@ -517,6 +603,8 @@ input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
       if (p.opacity) $('#opacity').value = p.opacity;
       if (p.tol != null) { $('#tol').value = p.tol; $('#tolOut').value = p.tol; }
       if (p.bgTol != null) { $('#bgTol').value = p.bgTol; $('#bgTolOut').value = p.bgTol; }
+      if (p.bgBlur != null) { $('#bgBlur').value = p.bgBlur; $('#bgBlurOut').value = p.bgBlur + ' px'; }
+      if (p.bgBlurTol != null) { $('#bgBlurTol').value = p.bgBlurTol; $('#bgBlurTolOut').value = p.bgBlurTol; }
       if (p.format) $('#format').value = p.format;
       if (p.quality) $('#quality').value = p.quality;
     } catch {}
@@ -562,31 +650,19 @@ input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
   // ---- Carregamento ----
   async function loadFile(f) {
     if (!isImageFile(f)) return toast('Arquivo inválido');
+    const url = URL.createObjectURL(f);
     try {
-      let img;
-      if (window.createImageBitmap) {
-        try {
-          img = await createImageBitmap(f, { imageOrientation: 'from-image' });
-        } catch {
-          img = await new Promise((res, rej) => {
-            const i = new Image();
-            i.onload = () => res(i);
-            i.onerror = rej;
-            i.src = URL.createObjectURL(f);
-          });
-        }
-      } else {
-        img = await new Promise((res, rej) => {
-          const i = new Image();
-          i.onload = () => res(i);
-          i.onerror = rej;
-          i.src = URL.createObjectURL(f);
-        });
-      }
-      loadImage(img, f.name.replace(/\.[^.]+$/, ''));
-    } catch {
-      toast('Formato inválido');
-    }
+      const img = await new Promise((resolve, reject) => {
+        const i = new Image();
+        i.onload = () => resolve(i);
+        i.onerror = () => reject(new Error('Falha ao decodificar imagem'));
+        i.src = url;
+      });
+      loadImage(img, (f.name || 'imagem').replace(/\.[^.]+$/, ''));
+    } catch (err) {
+      console.error(err);
+      toast('Não foi possível carregar esta imagem');
+    } finally { URL.revokeObjectURL(url); }
   }
 
   function loadImage(img, name) {
@@ -710,6 +786,416 @@ input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
     ctx.drawImage(cartoonCache, 0, 0);
   }
 
+  // ---- Facetado Total: malha Delaunay guiada pelos contornos da foto ----
+  let facetCache = null;
+
+  // Bowyer-Watson. Recebe coordenadas e devolve índices de triângulos (Int32Array)
+  function delaunay(px, py) {
+    const n = px.length, M = n + 3;
+    let minX = 1e18, minY = 1e18, maxX = -1e18, maxY = -1e18;
+    for (let i = 0; i < n; i++) {
+      if (px[i] < minX) minX = px[i]; if (px[i] > maxX) maxX = px[i];
+      if (py[i] < minY) minY = py[i]; if (py[i] > maxY) maxY = py[i];
+    }
+    const dm = Math.max(maxX - minX, maxY - minY, 1), mx = (minX + maxX) / 2, my = (minY + maxY) / 2;
+    const X = new Float64Array(M), Y = new Float64Array(M);
+    for (let i = 0; i < n; i++) { X[i] = px[i]; Y[i] = py[i]; }
+    X[n] = mx - 30 * dm; Y[n] = my - dm;
+    X[n + 1] = mx;       Y[n + 1] = my + 30 * dm;
+    X[n + 2] = mx + 30 * dm; Y[n + 2] = my - dm;
+    const mk = (a, b, c) => {
+      const ax = X[a], ay = Y[a], bx = X[b], by = Y[b], cx = X[c], cy = Y[c];
+      const d = 2 * (ax * (by - cy) + bx * (cy - ay) + cx * (ay - by));
+      if (Math.abs(d) < 1e-9) return [a, b, c, 0, 0, -1];
+      const a2 = ax * ax + ay * ay, b2 = bx * bx + by * by, c2 = cx * cx + cy * cy;
+      const ux = (a2 * (by - cy) + b2 * (cy - ay) + c2 * (ay - by)) / d;
+      const uy = (a2 * (cx - bx) + b2 * (ax - cx) + c2 * (bx - ax)) / d;
+      return [a, b, c, ux, uy, (ax - ux) * (ax - ux) + (ay - uy) * (ay - uy)];
+    };
+    let tris = [mk(n, n + 1, n + 2)];
+    for (let i = 0; i < n; i++) {
+      const x = X[i], y = Y[i];
+      const edges = new Map();
+      const addE = (a, b) => {
+        const k = a < b ? a * M + b : b * M + a;
+        const e = edges.get(k);
+        if (e) e[2]++; else edges.set(k, [a, b, 1]);
+      };
+      let w = 0;
+      for (let t = 0; t < tris.length; t++) {
+        const T = tris[t], dx = x - T[3], dy = y - T[4];
+        if (dx * dx + dy * dy < T[5]) { addE(T[0], T[1]); addE(T[1], T[2]); addE(T[2], T[0]); }
+        else tris[w++] = T;
+      }
+      tris.length = w;
+      for (const e of edges.values()) if (e[2] === 1) tris.push(mk(e[0], e[1], i));
+    }
+    const out = [];
+    for (const T of tris) if (T[0] < n && T[1] < n && T[2] < n) out.push(T[0], T[1], T[2]);
+    return Int32Array.from(out);
+  }
+
+  // Pontos densos sobre os traços (olhos, boca, contorno), esparsos no fundo liso
+  function facetBuildMesh(gray, w, h, maxCell, minCell, adapt) {
+    let g = gray, t = new Float32Array(w * h);
+    for (let pass = 0; pass < 2; pass++) {
+      t.set(g);
+      for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) {
+        const p = y * w + x;
+        t[p] = (g[p-w-1] + g[p-w] + g[p-w+1] + g[p-1] + g[p] + g[p+1] + g[p+w-1] + g[p+w] + g[p+w+1]) / 9;
+      }
+      const s = g; g = t; t = s;
+    }
+    const mag = new Float32Array(w * h);
+    let msum = 0;
+    for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) {
+      const p = y * w + x;
+      const gx = (g[p-w+1] + 2 * g[p+1] + g[p+w+1]) - (g[p-w-1] + 2 * g[p-1] + g[p+w-1]);
+      const gy = (g[p+w-1] + 2 * g[p+w] + g[p+w+1]) - (g[p-w-1] + 2 * g[p-w] + g[p-w+1]);
+      mag[p] = Math.hypot(gx, gy); msum += mag[p];
+    }
+    const meanMag = msum / Math.max(1, w * h);
+    const A = adapt / 100, MAXP = 5200;
+    let seed = (w * 73856093 ^ h * 19349663 ^ maxCell * 83492791) >>> 0;
+    const rnd = () => ((seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296);
+
+    const xs = [], ys = [];
+    const og = Math.max(2, minCell * 0.55), gw = Math.ceil(w / og) + 2, gh = Math.ceil(h / og) + 2;
+    const occ = new Int32Array(gw * gh).fill(-1);
+    const tryAdd = (x, y, d) => {
+      if (xs.length >= MAXP) return false;
+      x = Math.max(0, Math.min(w, x)); y = Math.max(0, Math.min(h, y));
+      const gx = (x / og) | 0, gy = (y / og) | 0, r = Math.ceil(d / og), d2 = d * d;
+      for (let yy = Math.max(0, gy - r); yy <= Math.min(gh - 1, gy + r); yy++)
+        for (let xx = Math.max(0, gx - r); xx <= Math.min(gw - 1, gx + r); xx++) {
+          const k = occ[yy * gw + xx];
+          if (k >= 0) { const dx = xs[k] - x, dy = ys[k] - y; if (dx * dx + dy * dy < d2) return false; }
+        }
+      if (occ[gy * gw + gx] >= 0) return false;
+      occ[gy * gw + gx] = xs.length; xs.push(x); ys.push(y);
+      return true;
+    };
+
+    // 1) moldura da imagem
+    [[0, 0], [w, 0], [0, h], [w, h]].forEach(([x, y]) => tryAdd(x, y, 1));
+    const bstep = maxCell * 0.7;
+    for (let x = bstep; x < w - bstep * .5; x += bstep) { tryAdd(x, 0, minCell * .5); tryAdd(x, h, minCell * .5); }
+    for (let y = bstep; y < h - bstep * .5; y += bstep) { tryAdd(0, y, minCell * .5); tryAdd(w, y, minCell * .5); }
+
+    // 2) pontos nos contornos mais fortes (um por célula pequena), do mais forte ao mais fraco
+    const cand = [], cs = Math.max(3, Math.round(minCell));
+    for (let cy = 1; cy < h - 1; cy += cs) for (let cx = 1; cx < w - 1; cx += cs) {
+      let best = 0, bx = cx, by = cy;
+      const ye = Math.min(h - 1, cy + cs), xe = Math.min(w - 1, cx + cs);
+      for (let y = cy; y < ye; y++) for (let x = cx; x < xe; x++) {
+        const m = mag[y * w + x]; if (m > best) { best = m; bx = x; by = y; }
+      }
+      if (best > Math.max(10, meanMag * 0.9)) cand.push([best, bx, by]);
+    }
+    cand.sort((a, b) => b[0] - a[0]);
+    const keep = Math.ceil(cand.length * (0.12 + 0.88 * A));
+    for (let i = 0; i < keep && xs.length < MAXP * .8; i++) tryAdd(cand[i][1], cand[i][2], minCell * 0.85);
+
+    // 3) transições suaves (pele): facetas médias onde há gradiente moderado
+    const sMid = maxCell * 0.5, thrMid = meanMag * (1.1 - 0.7 * A);
+    for (let y = sMid * .5; y < h; y += sMid) for (let x = sMid * .5; x < w; x += sMid) {
+      let s = 0, n = 0;
+      for (let k = 0; k < 5; k++) {
+        const sx = Math.min(w - 2, Math.max(1, (x + (rnd() - .5) * sMid) | 0)), sy = Math.min(h - 2, Math.max(1, (y + (rnd() - .5) * sMid) | 0));
+        s += mag[sy * w + sx]; n++;
+      }
+      if (s / n > thrMid) tryAdd(x + (rnd() - .5) * sMid * .6, y + (rnd() - .5) * sMid * .6, maxCell * 0.4);
+    }
+
+    // 4) fundo liso: facetas grandes
+    for (let y = maxCell * .5; y < h + maxCell; y += maxCell) for (let x = maxCell * .5; x < w + maxCell; x += maxCell)
+      tryAdd(x + (rnd() - .5) * maxCell * .7, y + (rnd() - .5) * maxCell * .7, maxCell * 0.55);
+
+    return { xs: Float32Array.from(xs), ys: Float32Array.from(ys), tris: delaunay(xs, ys), g };
+  }
+
+  function applyFacet(full = false) {
+    if (!state.facefacet) return;
+    const src = clone(canvas), sw = src.width, sh = src.height;
+    const maxSide = full ? Math.max(sw, sh) : 1100;
+    const sc = Math.min(1, maxSide / Math.max(sw, sh));
+    const w = Math.max(8, Math.round(sw * sc)), h = Math.max(8, Math.round(sh * sc));
+    const work = document.createElement('canvas');
+    work.width = w; work.height = h;
+    const wc = work.getContext('2d', { willReadFrequently: true });
+    wc.drawImage(src, 0, 0, w, h);
+    const px = wc.getImageData(0, 0, w, h).data;
+    const gray = new Float32Array(w * h);
+    let fp = 0;
+    for (let p = 0, i = 0; p < w * h; p++, i += 4) gray[p] = .299 * px[i] + .587 * px[i+1] + .114 * px[i+2];
+    for (let k = 0; k < 257; k++) fp += gray[(k * 7919) % gray.length] * (k + 1);
+
+    const A = state.facetAdapt / 100;
+    const maxCell = Math.max(10, Math.round(state.facetDetail * Math.sqrt(w * h) / 1000));
+    const minCell = Math.max(4, Math.round(maxCell / (3.5 + 4.5 * A)));
+    const key = [w, h, maxCell, minCell, state.facetAdapt, Math.round(fp)].join('|');
+    let mesh;
+    if (facetCache && facetCache.key === key) mesh = facetCache.mesh;
+    else { mesh = facetBuildMesh(gray, w, h, maxCell, minCell, state.facetAdapt); facetCache = { key, mesh }; }
+    const { xs, ys, tris, g } = mesh;
+
+    const out = document.createElement('canvas');
+    out.width = w; out.height = h;
+    const oc = out.getContext('2d');
+    oc.lineJoin = 'round'; oc.lineCap = 'round';
+    // base suavizada: esconde qualquer fresta
+    oc.filter = `blur(${Math.max(1, maxCell * .08).toFixed(1)}px)`;
+    oc.drawImage(work, 0, 0);
+    oc.filter = 'none';
+
+    const clampI = (v, m) => v < 0 ? 0 : v > m ? m : v | 0;
+    const gAt = (x, y) => g[clampI(y, h - 1) * w + clampI(x, w - 1)];
+    const rgbAt = (x, y, o) => {
+      const i = (clampI(y, h - 1) * w + clampI(x, w - 1)) * 4;
+      o[0] += px[i]; o[1] += px[i+1]; o[2] += px[i+2];
+    };
+
+    // contraste local: compara cada plano com a vizinhança borrada (revela meios-tons em pele clara)
+    const blurC = document.createElement('canvas');
+    blurC.width = w; blurC.height = h;
+    const bcx = blurC.getContext('2d', { willReadFrequently: true });
+    bcx.filter = `blur(${Math.max(2, maxCell * .7).toFixed(1)}px)`;
+    bcx.drawImage(work, 0, 0);
+    const bpx = bcx.getImageData(0, 0, w, h).data;
+    const lumB = (x, y) => { const i = (clampI(y, h - 1) * w + clampI(x, w - 1)) * 4; return .299 * bpx[i] + .587 * bpx[i+1] + .114 * bpx[i+2]; };
+    const relF = 0.3 + 2.2 * (state.facetRelief / 100);
+    const relS = 0.35 + 0.9 * (state.facetRelief / 100);
+    const ct = state.facetContrast / 100, ol = state.facetOutline / 100;
+    const vr = .02 + .42 * (state.facetVar / 100);
+    const jw = state.facetJewel / 100, gw2 = state.facetGold / 100;
+    const JEWEL = [[16, 128, 112], [24, 78, 150], [168, 32, 58], [22, 140, 78], [96, 52, 128], [14, 100, 140]];
+    const H = (n, sd) => { let x = Math.imul(n * 7 + sd + 1, 2654435761); x ^= x >>> 15; x = Math.imul(x, 2246822519); x ^= x >>> 13; return (x >>> 0) / 4294967296; };
+    const cj = Math.max(8, maxCell * 2.2), cgd = Math.max(8, maxCell * 1.7);
+    const isGold = new Uint8Array(tris.length / 3);
+    const levels = Math.max(2, state.facetLevels | 0), mono = !!state.facetMono;
+    const LD = [-0.4545, -0.5455, 0.7273], FLAT = 0.7273;
+    const nT = tris.length / 3;
+    const tone = new Float32Array(nT);
+    const bary = [[1/3, 1/3, 1/3], [.6, .2, .2], [.2, .6, .2], [.2, .2, .6]];
+    const bary2 = [[.4, .4, .2], [.2, .4, .4], [.4, .2, .4]];
+    const edgeMap = new Map(), M = xs.length + 1;
+    const smooth = t => t * t * (3 - 2 * t);
+
+    for (let t = 0; t < nT; t++) {
+      const a = tris[t*3], b = tris[t*3+1], c = tris[t*3+2];
+      const x0 = xs[a], y0 = ys[a], x1 = xs[b], y1 = ys[b], x2 = xs[c], y2 = ys[c];
+      const area = Math.abs((x1 - x0) * (y2 - y0) - (x2 - x0) * (y1 - y0)) / 2;
+      if (area < 0.2) continue;
+      // cor média de várias amostras dentro do triângulo
+      const acc = [0, 0, 0]; let ns = 0;
+      const list = area > maxCell * maxCell * .25 ? bary.concat(bary2) : bary;
+      for (const [u, v, q] of list) { rgbAt(x0 * u + x1 * v + x2 * q, y0 * u + y1 * v + y2 * q, acc); ns++; }
+      let r = acc[0] / ns, gr = acc[1] / ns, bl = acc[2] / ns;
+      const isSkin = r > 85 && r > gr * 1.08 && gr >= bl * .98;
+      const lum0 = .299 * r + .587 * gr + .114 * bl;
+      const cxm = (x0 + x1 + x2) / 3, cym = (y0 + y1 + y2) / 3;
+      const lum = Math.max(0, Math.min(255, lum0 + (lum0 - lumB(cxm, cym)) * (0.45 + 0.9 * ct) ));
+      // relevo: altura = luminância suavizada, normal do plano, luz no canto superior esquerdo
+      const L = Math.sqrt(area * 2.3);
+      const z0 = gAt(x0, y0) / 255 * L * relF, z1 = gAt(x1, y1) / 255 * L * relF, z2 = gAt(x2, y2) / 255 * L * relF;
+      const e1x = x1 - x0, e1y = y1 - y0, e1z = z1 - z0, e2x = x2 - x0, e2y = y2 - y0, e2z = z2 - z0;
+      let nx = e1y * e2z - e1z * e2y, ny = e1z * e2x - e1x * e2z, nz = e1x * e2y - e1y * e2x;
+      if (nz < 0) { nx = -nx; ny = -ny; nz = -nz; }
+      const nl = Math.hypot(nx, ny, nz) || 1;
+      const shade = (nx * LD[0] + ny * LD[1] + nz * LD[2]) / nl;
+      const shadeMul = Math.max(.55, Math.min(1.45, 1 + (shade / FLAT - 1) * relS));
+      // curva tonal: contraste + S-curve, variação sutil por plano, posterização
+      let tt = Math.pow(lum / 255, isSkin ? .88 : 1 + .22 * ct);
+      tt = .5 + (tt - .5) * (1 + ct * .9);
+      tt += (smooth(Math.max(0, Math.min(1, tt))) - tt) * ct * .55;
+      tt = Math.max(0, Math.min(1, tt)) * shadeMul;
+      tt = Math.min(1, tt);
+      // variação entre planos: cada faceta recebe um tom ligeiramente mais escuro conforme sua orientação (efeito de cristal)
+      const rr = ((Math.imul(t + 1, 2654435761) >>> 8) & 255) / 255;
+      const lx = [x1 - x0, x2 - x1, x0 - x2], ly = [y1 - y0, y2 - y1, y0 - y2];
+      let li = 0, ll = 0;
+      for (let q = 0; q < 3; q++) { const l2 = lx[q] * lx[q] + ly[q] * ly[q]; if (l2 > ll) { ll = l2; li = q; } }
+      const orient = .5 + .5 * Math.cos(Math.atan2(ly[li], lx[li]) * 2 - 0.9);
+      tt = Math.max(0, Math.min(1, tt - vr * (.55 * rr + .45 * orient)));
+      tt = Math.round(tt * (levels - 1)) / (levels - 1);
+      const lum2 = tt * 255; tone[t] = lum2;
+      if (mono) r = gr = bl = lum2;
+      else {
+        const sat = (1.15 + .25 * jw) * Math.max(.45, Math.min(1, lum2 / (lum0 + 1)));
+        r = lum2 + (r - lum0) * sat; gr = lum2 + (gr - lum0) * sat; bl = lum2 + (bl - lum0) * sat;
+        if (jw > 0 && Math.abs(r - lum2) + Math.abs(bl - lum2) < 10) {
+          // foto em cinza: tom de pele quente nas luzes
+          const wa = jw * smooth(Math.max(0, Math.min(1, (tt - .3) / .5)));
+          gr = lum2 * (1 - .09 * wa); bl = lum2 * (1 - .27 * wa); r = lum2 * (1 + .02 * wa);
+        }
+        if (jw > 0) {
+          // regiões de cor (vitral): a cor é decidida por blocos maiores, o brilho por faceta
+          const cell = Math.floor(cxm / cj) * 4099 + Math.floor(cym / cj);
+          const amt = Math.min(1, jw * 1.15 * smooth(Math.max(0, Math.min(1, (.5 - tt) / .32)))) * (.7 + .3 * H(t, 2)) * (isSkin ? .12 : 1);
+          if (amt > .02) {
+            const J = JEWEL[(H(cell, 1) * JEWEL.length) | 0], k = .78 + .75 * tt;
+            r = r * (1 - amt) + J[0] * k * amt; gr = gr * (1 - amt) + J[1] * k * amt; bl = bl * (1 - amt) + J[2] * k * amt;
+          }
+        }
+      }
+      if (gw2 > 0 && tt > .5 && area > maxCell * maxCell * .06) {
+        const gcell = Math.floor(cxm / cgd) * 4099 + Math.floor(cym / cgd);
+        if (H(gcell, 3) < gw2 * .4) {
+          const sh2 = .72 + .5 * tt + (H(t, 4) - .5) * .3;
+          r = 218 * sh2; gr = 176 * sh2; bl = 84 * sh2; isGold[t] = 1;
+        }
+      }
+      const css = `rgb(${clampI(r, 255)},${clampI(gr, 255)},${clampI(bl, 255)})`;
+      oc.beginPath(); oc.moveTo(x0, y0); oc.lineTo(x1, y1); oc.lineTo(x2, y2); oc.closePath();
+      oc.fillStyle = css; oc.strokeStyle = css; oc.lineWidth = 1; oc.fill(); oc.stroke();
+      for (const [p, q] of [[a, b], [b, c], [c, a]]) {
+        const k = p < q ? p * M + q : q * M + p, e = edgeMap.get(k);
+        if (e) e[3] = t; else edgeMap.set(k, [p, q, t, -1]);
+      }
+    }
+
+    // contornos: fortes onde o tom muda entre planos vizinhos, discretos onde é parecido
+    if (ol > 0) {
+      const lw = Math.max(.6, maxCell * .02 * (.6 + ol * .8));
+      oc.lineWidth = lw;
+      for (const [p, q, t1, t2] of edgeMap.values()) {
+        const dt = t2 >= 0 ? Math.abs(tone[t1] - tone[t2]) : 40;
+        const al = ol * (.2 + .8 * Math.min(1, dt / 55));
+        if (al < .03) continue;
+        oc.strokeStyle = `rgba(8,10,14,${al.toFixed(3)})`;
+        oc.beginPath(); oc.moveTo(xs[p], ys[p]); oc.lineTo(xs[q], ys[q]); oc.stroke();
+      }
+      if (state.facetGoldLine) {
+        oc.lineWidth = Math.max(.5, lw * .5);
+        for (const [p, q, t1, t2] of edgeMap.values()) {
+          const dt = t2 >= 0 ? Math.abs(tone[t1] - tone[t2]) : 0;
+          const gl = (t2 >= 0 && (isGold[t1] || isGold[t2])) || (dt > 60 && H(p * 131 + q, 5) < .55);
+          if (!gl) continue;
+          oc.strokeStyle = 'rgba(222,182,92,.9)';
+          oc.beginPath(); oc.moveTo(xs[p], ys[p]); oc.lineTo(xs[q], ys[q]); oc.stroke();
+        }
+      }
+    }
+
+    // respeita transparência (fundo removido)
+    oc.globalCompositeOperation = 'destination-in';
+    oc.drawImage(work, 0, 0);
+    oc.globalCompositeOperation = 'source-over';
+    ctx.clearRect(0, 0, sw, sh);
+    ctx.imageSmoothingEnabled = true;
+    ctx.drawImage(out, 0, 0, sw, sh);
+    if (state.facetFrame) drawDecoFrame(ctx, sw, sh);
+  }
+
+  // Moldura Art Déco: faixa preta, segmentos coloridos, linhas douradas, leques nos cantos
+  function drawDecoFrame(c, W, Hh) {
+    const m = Math.min(W, Hh), t = m * .05, gold = '#d6ae58';
+    c.save();
+    c.fillStyle = '#0b0b0d';
+    c.fillRect(0, 0, W, t); c.fillRect(0, Hh - t, W, t); c.fillRect(0, 0, t, Hh); c.fillRect(W - t, 0, t, Hh);
+    const cols = ['#0f7a6c', '#1c4a86', '#a3263f', '#0f7a6c', '#d6ae58'];
+    const seg = t * 1.5, th = t * .34, off = (t - th) / 2;
+    let i = 0;
+    for (let x = t * 1.4; x < W - t * 1.4 - seg * .5; x += seg * 1.2, i++) { c.fillStyle = cols[i % cols.length]; c.fillRect(x, off, seg, th); c.fillRect(x, Hh - t + off, seg, th); }
+    i = 0;
+    for (let y = t * 1.4; y < Hh - t * 1.4 - seg * .5; y += seg * 1.2, i++) { c.fillStyle = cols[i % cols.length]; c.fillRect(off, y, th, seg); c.fillRect(W - t + off, y, th, seg); }
+    c.strokeStyle = gold;
+    c.lineWidth = Math.max(1.2, m * .004); c.strokeRect(t, t, W - 2 * t, Hh - 2 * t);
+    c.lineWidth = Math.max(.8, m * .002); c.strokeRect(t * .2, t * .2, W - t * .4, Hh - t * .4);
+    // degraus dourados nos cantos
+    c.fillStyle = gold;
+    for (const [cx, cy, sx, sy] of [[t, t, 1, 1], [W - t, t, -1, 1], [t, Hh - t, 1, -1], [W - t, Hh - t, -1, -1]])
+      for (let k = 0; k < 3; k++) c.fillRect(sx > 0 ? cx : cx - t * (.9 - k * .25), sy > 0 ? cy + k * t * .28 : cy - (k + 1) * t * .28, t * (.9 - k * .25) * sx, t * .16 * 1);
+    // leques nos cantos inferiores
+    c.lineWidth = Math.max(.8, m * .0025);
+    for (const [cx, sx] of [[t, 1], [W - t, -1]]) {
+      for (let k = 0; k <= 8; k++) {
+        const a = k / 8 * Math.PI / 2, L = t * 3.4;
+        c.beginPath(); c.moveTo(cx, Hh - t);
+        c.lineTo(cx + Math.cos(a) * L * sx, Hh - t - Math.sin(a) * L);
+        c.stroke();
+      }
+    }
+    c.restore();
+  }
+
+  function applyArtDecoPro(full=false){
+    if(!state.artdecoPro)return;
+    const src=clone(canvas),sw=src.width,sh=src.height,max=full?Math.max(sw,sh):1050,sc=Math.min(1,max/Math.max(sw,sh));
+    const w=Math.max(1,Math.round(sw*sc)),h=Math.max(1,Math.round(sh*sc)),work=document.createElement('canvas');work.width=w;work.height=h;
+    const wc=work.getContext('2d',{willReadFrequently:true});wc.drawImage(src,0,0,w,h);
+    const im=wc.getImageData(0,0,w,h),d=im.data,out=new Uint8ClampedArray(d),gray=new Float32Array(w*h);
+    const pal=[[18,20,19],[239,224,183],[214,178,91],[17,113,103],[35,73,111],[159,45,72],[202,145,110],[111,73,53]];
+    const fidelity=state.decoFidelity/100, clean=state.decoClean/100;
+    function nearest(r,g,b){let best=pal[0],bd=1e9;for(const c of pal){const dr=r-c[0],dg=g-c[1],db=b-c[2],q=dr*dr+dg*dg+db*db;if(q<bd){bd=q;best=c}}return best}
+    for(let i=0,p=0;i<d.length;i+=4,p++){
+      const r=d[i],g=d[i+1],b=d[i+2],lum=.299*r+.587*g+.114*b;gray[p]=lum;const c=nearest(r,g,b),mix=.35+.55*clean;
+      out[i]=r*fidelity+(c[0]*mix+r*(1-mix))*(1-fidelity);out[i+1]=g*fidelity+(c[1]*mix+g*(1-mix))*(1-fidelity);out[i+2]=b*fidelity+(c[2]*mix+b*(1-mix))*(1-fidelity);out[i+3]=d[i+3];
+    }
+    // graphic shadows aligned to image blocks
+    const block=Math.max(18,Math.round(Math.min(w,h)*(.035+.055*clean))),shadow=state.decoShadow/100;
+    for(let by=0;by<h;by+=block)for(let bx=0;bx<w;bx+=block){let sum=0,n=0;for(let y=by;y<Math.min(h,by+block);y+=4)for(let x=bx;x<Math.min(w,bx+block);x+=4){sum+=gray[y*w+x];n++}const avg=sum/Math.max(1,n);const shade=avg<105?.72:avg<165?.88:1;for(let y=by;y<Math.min(h,by+block);y++)for(let x=bx;x<Math.min(w,bx+block);x++){const i=(y*w+x)*4,f=1-(1-shade)*shadow;out[i]*=f;out[i+1]*=f;out[i+2]*=f}}
+    // strong clean outlines
+    const edges=new Uint8ClampedArray(w*h),es=Math.min(1,(state.decoEdges+18)/100);
+    for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){const p=y*w+x,tl=gray[p-w-1],tc=gray[p-w],tr=gray[p-w+1],ml=gray[p-1],mr=gray[p+1],bl=gray[p+w-1],bc=gray[p+w],br=gray[p+w+1],gx=(tr+2*mr+br)-(tl+2*ml+bl),gy=(bl+2*bc+br)-(tl+2*tc+tr),e=Math.max(0,Math.min(1,(Math.hypot(gx,gy)-10)/60))*es;edges[p]=e*255;if(e>.16){const i=p*4,f=1-e*.96;out[i]*=f;out[i+1]*=f;out[i+2]*=f}}
+    wc.putImageData(new ImageData(out,w,h),0,0);
+    // selective gold accents only on the strongest structural edges
+    if(state.decoGold){const gd=wc.createImageData(w,h),z=gd.data,a=state.decoGold/100;for(let p=0;p<edges.length;p++){const e=edges[p]/255;if(e>.68&&((p+(p/w|0)*5)%23)<2){const i=p*4;z[i]=225;z[i+1]=190;z[i+2]=105;z[i+3]=Math.round(225*a*e)}}const gc=document.createElement('canvas');gc.width=w;gc.height=h;gc.getContext('2d').putImageData(gd,0,0);wc.drawImage(gc,0,0)}
+    // subtle paper grain
+    if(state.decoTexture){const id=wc.getImageData(0,0,w,h),dd=id.data,amt=state.decoTexture/100*12;let seed=19;for(let i=0;i<dd.length;i+=4){seed=(Math.imul(seed,1664525)+1013904223)>>>0;const no=((seed/4294967296)-.5)*amt;dd[i]+=no;dd[i+1]+=no;dd[i+2]+=no}wc.putImageData(id,0,0)}
+    ctx.clearRect(0,0,sw,sh);ctx.drawImage(work,0,0,sw,sh);
+  }
+
+  function applyArtDeco(full=false){
+    if(!state.artdeco)return;
+    const src=clone(canvas),sw=src.width,sh=src.height,max=full?Math.max(sw,sh):1000,sc=Math.min(1,max/Math.max(sw,sh));
+    const w=Math.max(1,Math.round(sw*sc)),h=Math.max(1,Math.round(sh*sc)),work=document.createElement('canvas');work.width=w;work.height=h;
+    const wc=work.getContext('2d',{willReadFrequently:true});wc.drawImage(src,0,0,w,h);const im=wc.getImageData(0,0,w,h),d=im.data,o=new Uint8ClampedArray(d),g=new Float32Array(w*h);
+    const lv=Math.max(4,state.decoColors|0),step=255/(lv-1);
+    for(let i=0,p=0;i<d.length;i+=4,p++){let r=d[i],gg=d[i+1],b=d[i+2],l=.299*r+.587*gg+.114*b;r=l+(r-l)*1.2;gg=l+(gg-l)*1.2;b=l+(b-l)*1.2;o[i]=Math.round(Math.max(0,Math.min(255,r))/step)*step;o[i+1]=Math.round(Math.max(0,Math.min(255,gg))/step)*step;o[i+2]=Math.round(Math.max(0,Math.min(255,b))/step)*step;o[i+3]=d[i+3];g[p]=l}
+    const em=new Uint8ClampedArray(w*h),es=state.decoEdges/100;for(let y=1;y<h-1;y++)for(let x=1;x<w-1;x++){const p=y*w+x,tl=g[p-w-1],tc=g[p-w],tr=g[p-w+1],ml=g[p-1],mr=g[p+1],bl=g[p+w-1],bc=g[p+w],br=g[p+w+1],gx=(tr+2*mr+br)-(tl+2*ml+bl),gy=(bl+2*bc+br)-(tl+2*tc+tr),e=Math.max(0,Math.min(1,(Math.hypot(gx,gy)-12)/70))*es;em[p]=e*255;const i=p*4,f=1-e*.94;o[i]*=f;o[i+1]*=f;o[i+2]*=f}
+    wc.putImageData(new ImageData(o,w,h),0,0);
+    if(state.decoFacet){let seed=(w*2654435761^h*1597334677)>>>0;const rnd=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296),sz=Math.max(28,Math.round(Math.min(w,h)*.085)),a=state.decoFacet/100*.24,cs=['#d8b45d','#0d776d','#234b73','#a53350','#efe0b1','#111820'];wc.save();wc.globalCompositeOperation='overlay';for(let y=-sz;y<h+sz;y+=sz)for(let x=-sz;x<w+sz;x+=sz){wc.beginPath();wc.moveTo(x,y);wc.lineTo(x+sz,y+(rnd()-.5)*sz*.4);wc.lineTo(x+sz*(.35+rnd()*.65),y+sz);wc.closePath();wc.fillStyle=cs[(rnd()*cs.length)|0];wc.globalAlpha=a*(.55+rnd()*.45);wc.fill()}wc.restore()}
+    if(state.decoGold){const gold=document.createElement('canvas');gold.width=w;gold.height=h;const gc=gold.getContext('2d'),gi=gc.createImageData(w,h),gd=gi.data,a=state.decoGold/100;for(let p=0;p<em.length;p++){const e=em[p]/255;if(e>.35&&((p+(p/w|0)*7)%13)<3){const i=p*4;gd[i]=218;gd[i+1]=181;gd[i+2]=94;gd[i+3]=255*Math.min(.82,e*a)}}gc.putImageData(gi,0,0);wc.drawImage(gold,0,0)}
+    if(state.decoTexture){const id=wc.getImageData(0,0,w,h),dd=id.data,amt=state.decoTexture/100*18;let seed=7;for(let i=0;i<dd.length;i+=4){seed=(Math.imul(seed,1664525)+1013904223)>>>0;const n=((seed/4294967296)-.5)*amt;dd[i]+=n;dd[i+1]+=n;dd[i+2]+=n}wc.putImageData(id,0,0)}
+    ctx.clearRect(0,0,sw,sh);ctx.drawImage(work,0,0,sw,sh);
+  }
+
+  function applyGeometric(full = false) {
+    if (!state.geometric) return;
+    const source = clone(canvas);
+    const sw = source.width, sh = source.height;
+    const maxSide = full ? Math.max(sw, sh) : 1100;
+    const scale = Math.min(1, maxSide / Math.max(sw, sh));
+    const work = document.createElement('canvas');
+    work.width = Math.max(1, Math.round(sw * scale)); work.height = Math.max(1, Math.round(sh * scale));
+    const wc = work.getContext('2d', {willReadFrequently:true}); wc.drawImage(source,0,0,work.width,work.height);
+    const data = wc.getImageData(0,0,work.width,work.height).data;
+    const out = document.createElement('canvas'); out.width=work.width; out.height=work.height;
+    const oc=out.getContext('2d'); oc.imageSmoothingEnabled=false;
+    const size=Math.max(8,Math.round(state.geoSize*scale)), colors=Math.max(4,state.geoColors|0), step=255/(colors-1);
+    const sat=state.geoSat/100, irr=state.geoIrregular/100;
+    let seed=(work.width*73856093 ^ work.height*19349663 ^ size*83492791)>>>0;
+    const rnd=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296);
+    function sample(cx,cy){
+      const r=Math.max(2,Math.floor(size*.22)); let rr=0,gg=0,bb=0,n=0;
+      for(let yy=Math.max(0,cy-r);yy<Math.min(work.height,cy+r);yy+=Math.max(1,(r/3)|0)) for(let xx=Math.max(0,cx-r);xx<Math.min(work.width,cx+r);xx+=Math.max(1,(r/3)|0)) {const i=(yy*work.width+xx)*4;if(data[i+3]<10)continue;rr+=data[i];gg+=data[i+1];bb+=data[i+2];n++;}
+      if(!n)return [0,0,0,0]; rr/=n;gg/=n;bb/=n; const lum=.299*rr+.587*gg+.114*bb;
+      rr=lum+(rr-lum)*sat;gg=lum+(gg-lum)*sat;bb=lum+(bb-lum)*sat;
+      return [Math.max(0,Math.min(255,Math.round(rr/step)*step)),Math.max(0,Math.min(255,Math.round(gg/step)*step)),Math.max(0,Math.min(255,Math.round(bb/step)*step)),255];
+    }
+    for(let y=-size;y<work.height+size;y+=size){
+      for(let x=-size;x<work.width+size;x+=size){
+        const jx=(rnd()-.5)*size*irr, jy=(rnd()-.5)*size*irr;
+        const x0=x+jx,y0=y+jy,x1=x+size+(rnd()-.5)*size*irr,y1=y+(rnd()-.5)*size*irr,x2=x+size+(rnd()-.5)*size*irr,y2=y+size+(rnd()-.5)*size*irr,x3=x+(rnd()-.5)*size*irr,y3=y+size+(rnd()-.5)*size*irr;
+        const tris=[[x0,y0,x1,y1,x2,y2],[x0,y0,x2,y2,x3,y3]];
+        for(const t of tris){const cx=Math.max(0,Math.min(work.width-1,Math.round((t[0]+t[2]+t[4])/3))),cy=Math.max(0,Math.min(work.height-1,Math.round((t[1]+t[3]+t[5])/3)));const c=sample(cx,cy);if(!c[3])continue;oc.beginPath();oc.moveTo(t[0],t[1]);oc.lineTo(t[2],t[3]);oc.lineTo(t[4],t[5]);oc.closePath();oc.fillStyle=`rgb(${c[0]},${c[1]},${c[2]})`;oc.fill();if(state.geoLines){oc.strokeStyle=`rgba(20,25,30,${state.geoLines/130})`;oc.lineWidth=Math.max(.5,size*.035);oc.stroke();}}
+      }
+    }
+    oc.globalCompositeOperation='destination-in';oc.drawImage(work,0,0);oc.globalCompositeOperation='source-over';
+    ctx.clearRect(0,0,sw,sh);ctx.imageSmoothingEnabled=true;ctx.drawImage(out,0,0,sw,sh);
+  }
+
   function getGrainTile(grainValue) {
     const key = Math.round(grainValue * 10);
     if (grainTile && grainTileKey === key) return grainTile;
@@ -744,6 +1230,25 @@ input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
       ctx.fillRect(0, 0, canvas.width, canvas.height);
       ctx.restore();
     });
+  }
+
+  function applyMosaic() {
+    if (!state.mosaic) return;
+    const block = Math.max(2, Math.round(2 + state.mosaic * 0.78));
+    const temp = document.createElement('canvas');
+    temp.width = Math.max(1, Math.ceil(canvas.width / block));
+    temp.height = Math.max(1, Math.ceil(canvas.height / block));
+    const tctx = temp.getContext('2d');
+    tctx.imageSmoothingEnabled = false;
+    tctx.drawImage(canvas, 0, 0, temp.width, temp.height);
+    const alphaMask = clone(canvas);
+    ctx.save();
+    ctx.imageSmoothingEnabled = false;
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(temp, 0, 0, temp.width, temp.height, 0, 0, canvas.width, canvas.height);
+    ctx.globalCompositeOperation = 'destination-in';
+    ctx.drawImage(alphaMask, 0, 0);
+    ctx.restore();
   }
 
   function applyArtEffects() {
@@ -814,11 +1319,21 @@ input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
     if (!loaded) return;
     const t = performance.now();
     base();
-    cartoon(full);
+    if (state.facefacet) {
+      applyFacet(full);
+    } else {
+      cartoon(full);
+      applyArtDecoPro(full);
+      applyArtDeco(full);
+      applyGeometric(full);
+    }
+    applyMosaic();
     applyGrain();
     applyArtEffects();
     layoutCanvas();
-    $('#status').textContent = state.cartoon
+    $('#status').textContent = state.facefacet
+      ? `Facetado processado em ${Math.round(performance.now() - t)} ms${full ? ' (qualidade máxima)' : ' (prévia)'}`
+      : state.cartoon
       ? `Cartoon processado em ${Math.round(performance.now() - t)} ms${full ? ' (qualidade máxima)' : ' (prévia)'}`
       : state.grain
         ? `Granulação aplicada: ${state.grain}%`
@@ -899,6 +1414,35 @@ input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
     scheduleRender(20);
   });
 
+  $('#facefacet').addEventListener('change', e => {
+    save();
+    state.facefacet = e.target.checked;
+    dirty = true;
+    scheduleRender(20);
+  });
+  $('#faceFacetRun').addEventListener('click', () => {
+    if (!loaded) return toast('Carregue uma imagem');
+    save();
+    state.facefacet = true;
+    sync();
+    scheduleRender(20);
+    toast('Facetado aplicado à foto inteira');
+  });
+  [['facetDetail',' px'],['facetAdapt','%'],['facetRelief','%'],['facetContrast','%'],['facetVar','%'],['facetLevels',''],['facetOutline','%']].forEach(([id,u])=>$('#'+id).addEventListener('input',e=>{state[id]=+e.target.value;$('#'+id+'Out').value=e.target.value+u;dirty=true;if(state.facefacet)scheduleRender(40)}));
+  [['facetJewel','%'],['facetGold','%']].forEach(([id,u])=>$('#'+id).addEventListener('input',e=>{state[id]=+e.target.value;$('#'+id+'Out').value=e.target.value+u;dirty=true;if(state.facefacet)scheduleRender(40)}));
+  ['facetGoldLine','facetFrame'].forEach(id=>$('#'+id).addEventListener('change',e=>{state[id]=e.target.checked;dirty=true;if(state.facefacet)scheduleRender(20)}));
+  $('#facetMono').addEventListener('change', e => { state.facetMono = e.target.checked; dirty = true; if (state.facefacet) scheduleRender(20); });
+
+  [['decoFidelity','%'],['decoShadow','%'],['decoClean','%']].forEach(([id,u])=>$('#'+id).addEventListener('input',e=>{state[id]=+e.target.value;$('#'+id+'Out').value=e.target.value+u;dirty=true;scheduleRender(45)}));
+
+  $('#artdeco').addEventListener('change',e=>{state.artdeco=e.target.checked;dirty=true;scheduleRender(20)});
+  [['decoColors',''],['decoEdges','%'],['decoGold','%'],['decoFacet','%'],['decoTexture','%']].forEach(([id,u])=>$('#'+id).addEventListener('input',e=>{state[id]=+e.target.value;$('#'+id+'Out').value=e.target.value+u;dirty=true;scheduleRender(45)}));
+
+  $('#geometric').addEventListener('change', e => { state.geometric=e.target.checked; dirty=true; scheduleRender(20); });
+  [['geoSize',' px'],['geoColors',''],['geoLines','%'],['geoSat','%'],['geoIrregular','%']].forEach(([id,u]) => {
+    $('#'+id).addEventListener('input', e => { state[id]=+e.target.value; $('#'+id+'Out').value=e.target.value+u; dirty=true; scheduleRender(40); });
+  });
+
   // Duplo clique num slider = reset ao valor padrão
   $('#adjustments').addEventListener('dblclick', e => {
     const inp = e.target.closest('input[type="range"]');
@@ -939,7 +1483,12 @@ input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
     poster: { cartoon: true, contrast: 142, saturate: 155, colors: 5, edges: 205 },
     duotone: { contrast: 155, saturate: 0, sepia: 62, hue: 185 },
     glow: { brightness: 112, contrast: 118, saturate: 145, blur: 2, vignette: 18 },
-    dramatic: { contrast: 165, saturate: 72, grain: 14, vignette: 58 }
+    dramatic: { contrast: 165, saturate: 72, grain: 14, vignette: 58 },
+    geometric: { geometric: true, geoSize: 32, geoColors: 10, geoLines: 55, geoSat: 145, geoIrregular: 55, contrast: 108, saturate: 115 },
+    artdeco:{artdeco:true,decoColors:8,decoEdges:82,decoGold:60,decoFacet:40,decoTexture:16,contrast:115,saturate:120},
+    artdecopro:{artdecoPro:true,artdeco:false,decoColors:7,decoEdges:88,decoGold:54,decoFacet:18,decoTexture:12,decoFidelity:58,decoShadow:72,decoClean:82,contrast:122,saturate:112},
+    vitral:{facefacet:true,facetDetail:62,facetAdapt:60,facetRelief:40,facetContrast:55,facetVar:18,facetLevels:10,facetOutline:88,facetMono:false,facetJewel:70,facetGold:45,facetGoldLine:true,facetFrame:true,contrast:110,saturate:130},
+    facefacet:{facefacet:true,facetDetail:50,facetAdapt:70,facetRelief:60,facetContrast:72,facetVar:40,facetLevels:12,facetOutline:80,facetMono:false,contrast:112}
   };
 
   $$('.preset').forEach(b => b.addEventListener('click', () => {
@@ -983,6 +1532,7 @@ input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
     });
     const bgBtn = $('#bgRemoveBtn');
     if (bgBtn) bgBtn.classList.toggle('active', t === 'bgremove');
+    const blurBtn = $('#bgBlurBtn'); if (blurBtn) blurBtn.classList.toggle('active', t === 'bgblur');
     $('#view').style.cursor = t ? 'crosshair' : 'grab';
   }
 
@@ -994,6 +1544,7 @@ input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
     });
     const bgBtn = $('#bgRemoveBtn');
     if (bgBtn) bgBtn.classList.remove('active');
+    const blurBtn = $('#bgBlurBtn'); if (blurBtn) blurBtn.classList.remove('active');
     $('#view').style.cursor = 'grab';
   }
 
@@ -1138,6 +1689,57 @@ input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
     toast('Clique no fundo que deseja remover');
   });
 
+  let bgBlurMask = null;
+  let bgBlurWork = null;
+  function buildBgBlurSelection(p) {
+    const x=Math.max(0,Math.min(canvas.width-1,Math.floor(p.x))),y=Math.max(0,Math.min(canvas.height-1,Math.floor(p.y)));
+    const w=canvas.width,h=canvas.height;
+    bgBlurBase=clone(canvas);
+    const sc=bgBlurBase.getContext('2d',{willReadFrequently:true}),img=sc.getImageData(0,0,w,h),d=img.data;
+    const seed=y*w+x,si=seed*4,target=[d[si],d[si+1],d[si+2]],tol=+$('#bgBlurTol').value*2.55;
+    const seen=new Uint8Array(w*h),q=new Int32Array(w*h);let head=0,tail=0;
+    const match=pi=>{const i=pi*4;return d[i+3]>=10&&Math.hypot(d[i]-target[0],d[i+1]-target[1],d[i+2]-target[2])<=tol};
+    const add=pi=>{if(pi>=0&&pi<w*h&&!seen[pi]&&match(pi)){seen[pi]=1;q[tail++]=pi}};add(seed);
+    while(head<tail){const pi=q[head++],px=pi%w,py=(pi/w)|0;if(px>0)add(pi-1);if(px<w-1)add(pi+1);if(py>0)add(pi-w);if(py<h-1)add(pi+w)}
+    if(!tail)return false;
+    bgBlurSelection=seen;
+    bgBlurMask=document.createElement('canvas');bgBlurMask.width=w;bgBlurMask.height=h;
+    const mc=bgBlurMask.getContext('2d'),mask=mc.createImageData(w,h);
+    for(let pi=0;pi<seen.length;pi++)if(seen[pi])mask.data[pi*4+3]=255;
+    mc.putImageData(mask,0,0);
+    return true;
+  }
+  function renderBgBlurPreview(){
+    if(!bgBlurSelection||!bgBlurBase||!bgBlurMask)return false;
+    const w=bgBlurBase.width,h=bgBlurBase.height,radius=+$('#bgBlur').value;
+    bgBlurWork=document.createElement('canvas');bgBlurWork.width=w;bgBlurWork.height=h;
+    const wc=bgBlurWork.getContext('2d');
+    wc.filter=`blur(${radius}px)`;wc.drawImage(bgBlurBase,0,0);
+    if(radius>45){wc.filter=`blur(${Math.min(70,radius*.55)}px)`;wc.drawImage(bgBlurWork,0,0)}
+    wc.filter='none';wc.globalCompositeOperation='destination-in';wc.drawImage(bgBlurMask,0,0);wc.globalCompositeOperation='source-over';
+    ctx.clearRect(0,0,w,h);ctx.drawImage(bgBlurBase,0,0);ctx.drawImage(bgBlurWork,0,0);return true;
+  }
+  function scheduleBgBlurPreview(){
+    cancelAnimationFrame(bgBlurRAF);
+    bgBlurRAF=requestAnimationFrame(()=>{bgBlurRAF=0;renderBgBlurPreview()});
+  }
+  function clearBgBlurPreview(restore=false){
+    cancelAnimationFrame(bgBlurRAF);
+    if(restore&&bgBlurBase){ctx.clearRect(0,0,canvas.width,canvas.height);ctx.drawImage(bgBlurBase,0,0)}
+    bgBlurSelection=null;bgBlurBase=null;bgBlurMask=null;bgBlurWork=null;
+  }
+  $('#bgBlur').addEventListener('input',e=>{
+    $('#bgBlurOut').value=e.target.value+' px';savePrefs();
+    if(bgBlurSelection)scheduleBgBlurPreview();
+  });
+  $('#bgBlurTol').addEventListener('input',e=>{$('#bgBlurTolOut').value=e.target.value;savePrefs()});
+  $('#bgBlurBtn').addEventListener('click',()=>{if(!loaded)return toast('Carregue uma imagem');selectTool('bgblur');toast('Clique no fundo para selecionar a área')});
+  $('#bgBlurApply').addEventListener('click',()=>{
+    if(!bgBlurSelection)return toast('Selecione o fundo primeiro');
+    commit(true);clearBgBlurPreview(false);deactivateTools();toast('Desfoque aplicado');
+  });
+  $('#bgBlurCancel').addEventListener('click',()=>{clearBgBlurPreview(true);deactivateTools();toast('Desfoque cancelado')});
+
   function paintMove(p) {
     if (!dragging || !last || !['pencil', 'brush', 'eraser'].includes(tool)) return;
     const c = cfg();
@@ -1172,7 +1774,7 @@ input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
       state.brightness !== 100 || state.contrast !== 100 ||
       state.saturate !== 100 || state.sepia || state.grayscale ||
       state.blur || state.grain || state.crackle || state.vignette ||
-      state.hue || state.invert || state.cartoon;
+      state.hue || state.invert || state.mosaic || state.cartoon || state.geometric || state.artdeco || state.artdecoPro || state.facefacet;
     if (!hasAdj) return;
     toast('Atenção: pintar aplica os ajustes atuais de forma permanente.');
     sessionStorage.setItem(BAKE_WARN_KEY, '1');
@@ -1237,6 +1839,15 @@ input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
           history.pop();
           future = [];
           buttons();
+        }
+        return;
+      }
+      if (tool === 'bgblur') {
+        if (buildBgBlurSelection(p)) {
+          renderBgBlurPreview();
+          toast('Fundo selecionado. Mova a barra para ver o desfoque em tempo real.');
+        } else {
+          history.pop(); future=[]; buttons();
         }
         return;
       }
@@ -1460,7 +2071,7 @@ input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
   });
   $('#opacity').addEventListener('change', savePrefs);
 
-  $('#stopPaint').addEventListener('click', () => deactivateTools());
+  $('#stopPaint').addEventListener('click', () => { clearBgBlurPreview(true); deactivateTools(); });
 
   // ---- Transformações ----
   $('#rotL').addEventListener('click', () => {
