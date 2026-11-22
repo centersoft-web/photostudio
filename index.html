@@ -60,6 +60,9 @@ header{display:flex;align-items:center;justify-content:space-between;padding:0 1
   .preset[data-p="artdecopro"]{background:linear-gradient(135deg,#050505 0 24%,#e2bd6b 24% 39%,#0a746b 39% 57%,#1d4168 57% 74%,#a52f4d 74%)}
   .preset[data-p="facefacet"]{background:linear-gradient(135deg,#151515,#575757,#e8e8e8,#888,#222)}
 .preset[data-p="vitral"]{background:linear-gradient(135deg,#0f7a6c,#1c4a86,#a3263f,#d6ae58)}
+.preset[data-p="pintura"]{background:linear-gradient(135deg,#7a4a22,#d9a066,#6f8aa8)}
+.preset[data-p="decoprata"]{background:linear-gradient(135deg,#0e0e10,#8f8f94,#ececee)}
+.preset[data-p="decoouro"]{background:linear-gradient(135deg,#0b0b0d,#0f7a6c,#a3263f,#d6ae58)}
 .preset:hover{filter:brightness(1.15)}
 .preset.active{outline:2px solid var(--accent);outline-offset:0}
 .toolgrid,.paintgrid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
@@ -141,6 +144,9 @@ input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
             <button class="preset" data-p="artdecopro" aria-pressed="false">✦ Art Déco Pro</button>
             <button class="preset" data-p="facefacet" aria-pressed="false">◆ Facetado Total</button>
             <button class="preset" data-p="vitral" aria-pressed="false">✦ Vitral Art Déco</button>
+            <button class="preset" data-p="pintura" aria-pressed="false">🎨 Pintura Artística</button>
+            <button class="preset" data-p="decoprata" aria-pressed="false">🏛 Déco Ilustrado P&amp;B</button>
+            <button class="preset" data-p="decoouro" aria-pressed="false">🏛 Déco Ilustrado Ouro</button>
           </div>
         </section>
         <section class="section">
@@ -309,6 +315,30 @@ input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
           <p class="hint" id="facetStatus">As facetas seguem os traços do rosto (olhos, boca, contorno) e ficam maiores no fundo, com sombreamento por plano.</p>
         </section>
         <section class="section">
+          <div class="title">Pintura artística</div>
+          <label class="toggle" for="paint">Ativar <input id="paint" type="checkbox"></label>
+          <div class="control"><div class="head"><label for="paintSize">Tamanho da pincelada</label><output id="paintSizeOut">5</output></div><input id="paintSize" type="range" min="2" max="14" value="5"></div>
+          <div class="control"><div class="head"><label for="paintStroke">Pinceladas visíveis</label><output id="paintStrokeOut">60%</output></div><input id="paintStroke" type="range" min="0" max="100" value="60"></div>
+          <div class="control"><div class="head"><label for="paintDetail">Nitidez dos traços</label><output id="paintDetailOut">55%</output></div><input id="paintDetail" type="range" min="0" max="100" value="55"></div>
+          <div class="control"><div class="head"><label for="paintWarm">Tom quente</label><output id="paintWarmOut">45%</output></div><input id="paintWarm" type="range" min="0" max="100" value="45"></div>
+          <div class="control"><div class="head"><label for="paintCrack">Craquelê</label><output id="paintCrackOut">45%</output></div><input id="paintCrack" type="range" min="0" max="100" value="45"></div>
+          <div class="control"><div class="head"><label for="paintGrain">Textura de veios</label><output id="paintGrainOut">30%</output></div><input id="paintGrain" type="range" min="0" max="100" value="30"></div>
+          <p class="hint">Pintura a óleo com pinceladas que seguem o rosto, craquelê e tom quente. Mexer em tom, craquelê e textura é rápido; tamanho e pinceladas recalculam a pintura.</p>
+        </section>
+        <section class="section">
+          <div class="title">Cenário Art Déco</div>
+          <label class="toggle" for="scene">Ativar <input id="scene" type="checkbox"></label>
+          <div class="control"><div class="head"><label for="sceneMode">Paleta</label></div>
+            <select class="select" id="sceneMode"><option value="mono">Preto e branco (prata)</option><option value="gold">Ouro e joias</option></select></div>
+          <div class="control"><div class="head"><label for="sceneFan">Tamanho do leque</label><output id="sceneFanOut">70%</output></div><input id="sceneFan" type="range" min="0" max="100" value="70"></div>
+          <div class="control"><div class="head"><label for="sceneY">Posição do leque</label><output id="sceneYOut">0</output></div><input id="sceneY" type="range" min="-30" max="30" value="0"></div>
+          <label class="toggle" for="sceneLotus">Flor de lótus <input id="sceneLotus" type="checkbox" checked></label>
+          <label class="toggle" for="sceneFrame">Moldura <input id="sceneFrame" type="checkbox" checked></label>
+          <div class="control"><div class="head"><label for="sceneTol">Tolerância do recorte</label><output id="sceneTolOut">40</output></div><input id="sceneTol" type="range" min="5" max="90" value="40"></div>
+          <button class="btn" id="sceneCut" style="width:100%">✂ Recortar fundo liso (automático)</button>
+          <p class="hint">O cenário aparece atrás da pessoa quando o fundo está transparente. Em foto com fundo liso (parede, estúdio), use o botão acima. Em fundo complexo, use "Remover fundo" na lateral. Sem recorte, só lótus e moldura aparecem.</p>
+        </section>
+        <section class="section">
           <div class="title">Exportação</div>
           <div class="row">
             <select class="select" id="format" aria-label="Formato">
@@ -375,7 +405,7 @@ input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
     s.geometric = false; s.geoSize = 32; s.geoColors = 10; s.geoLines = 55; s.geoSat = 135; s.geoIrregular = 45;
     s.artdeco=false;s.decoColors=8;s.decoEdges=78;s.decoGold=58;s.decoFacet=38;s.decoTexture=16;
     s.artdecoPro=false;s.decoFidelity=72;s.decoShadow=62;s.decoClean=66;
-    s.facefacet=false;s.facetDetail=50;s.facetAdapt=70;s.facetRelief=60;s.facetContrast=70;s.facetVar=40;s.facetLevels=12;s.facetOutline=78;s.facetMono=false;s.facetJewel=0;s.facetGold=0;s.facetGoldLine=false;s.facetFrame=false;
+    s.facefacet=false;s.facetDetail=50;s.facetAdapt=70;s.facetRelief=60;s.facetContrast=70;s.facetVar=40;s.facetLevels=12;s.facetOutline=78;s.facetMono=false;s.facetJewel=0;s.facetGold=0;s.facetGoldLine=false;s.facetFrame=false;s.paint=false;s.paintSize=5;s.paintStroke=60;s.paintDetail=55;s.paintWarm=45;s.paintCrack=45;s.paintGrain=30;s.scene=false;s.sceneMode='mono';s.sceneFan=70;s.sceneY=0;s.sceneLotus=true;s.sceneFrame=true;s.sceneTol=40;
     return s;
   };
 
@@ -571,6 +601,12 @@ input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
     const ff=$('#facefacet');if(ff)ff.checked=!!state.facefacet;
     const fm=$('#facetMono');if(fm)fm.checked=!!state.facetMono;
     ['facetGoldLine','facetFrame'].forEach(id=>{const el=$('#'+id);if(el)el.checked=!!state[id]});
+    const pt=$('#paint');if(pt)pt.checked=!!state.paint;
+    const sc0=$('#scene');if(sc0)sc0.checked=!!state.scene;
+    ['sceneLotus','sceneFrame'].forEach(id=>{const el=$('#'+id);if(el)el.checked=!!state[id]});
+    const sm=$('#sceneMode');if(sm)sm.value=state.sceneMode;
+    [['sceneFan','%'],['sceneY',''],['sceneTol','']].forEach(([id,u])=>{const el=$('#'+id),o=$('#'+id+'Out');if(el)el.value=state[id];if(o)o.value=state[id]+u});
+    [['paintSize',''],['paintStroke','%'],['paintDetail','%'],['paintWarm','%'],['paintCrack','%'],['paintGrain','%']].forEach(([id,u])=>{const el=$('#'+id),o=$('#'+id+'Out');if(el)el.value=state[id];if(o)o.value=state[id]+u});
     [['facetJewel','%'],['facetGold','%']].forEach(([id,u])=>{const el=$('#'+id),o=$('#'+id+'Out');if(el)el.value=state[id];if(o)o.value=state[id]+u});
     [['facetDetail',' px'],['facetAdapt','%'],['facetRelief','%'],['facetContrast','%'],['facetVar','%'],['facetLevels',''],['facetOutline','%']].forEach(([id,u])=>{const el=$('#'+id),o=$('#'+id+'Out');if(el)el.value=state[id];if(o)o.value=state[id]+u});
     $('#edgesOut').value = state.edges + '%';
@@ -1088,12 +1124,12 @@ input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
   }
 
   // Moldura Art Déco: faixa preta, segmentos coloridos, linhas douradas, leques nos cantos
-  function drawDecoFrame(c, W, Hh) {
-    const m = Math.min(W, Hh), t = m * .05, gold = '#d6ae58';
+  function drawDecoFrame(c, W, Hh, pal) {
+    const m = Math.min(W, Hh), t = m * .05, gold = pal ? pal.line : '#d6ae58';
     c.save();
     c.fillStyle = '#0b0b0d';
     c.fillRect(0, 0, W, t); c.fillRect(0, Hh - t, W, t); c.fillRect(0, 0, t, Hh); c.fillRect(W - t, 0, t, Hh);
-    const cols = ['#0f7a6c', '#1c4a86', '#a3263f', '#0f7a6c', '#d6ae58'];
+    const cols = pal ? pal.cols : ['#0f7a6c', '#1c4a86', '#a3263f', '#0f7a6c', '#d6ae58'];
     const seg = t * 1.5, th = t * .34, off = (t - th) / 2;
     let i = 0;
     for (let x = t * 1.4; x < W - t * 1.4 - seg * .5; x += seg * 1.2, i++) { c.fillStyle = cols[i % cols.length]; c.fillRect(x, off, seg, th); c.fillRect(x, Hh - t + off, seg, th); }
@@ -1117,6 +1153,441 @@ input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
       }
     }
     c.restore();
+  }
+
+  // ---- Pintura artística: Kuwahara + pinceladas orientadas + craquelê + tom quente ----
+  let paintCache = null;
+
+  // Desfoque de caixa separável (Float32)
+  function paintBlur(src, w, h, rad) {
+    if (rad < 1) return src.slice();
+    const tmp = new Float32Array(w * h), out = new Float32Array(w * h), d = rad * 2 + 1;
+    for (let y = 0; y < h; y++) {
+      const o = y * w; let s = 0;
+      for (let x = -rad; x <= rad; x++) s += src[o + Math.min(w - 1, Math.max(0, x))];
+      for (let x = 0; x < w; x++) {
+        tmp[o + x] = s / d;
+        s += src[o + Math.min(w - 1, x + rad + 1)] - src[o + Math.max(0, x - rad)];
+      }
+    }
+    for (let x = 0; x < w; x++) {
+      let s = 0;
+      for (let y = -rad; y <= rad; y++) s += tmp[Math.min(h - 1, Math.max(0, y)) * w + x];
+      for (let y = 0; y < h; y++) {
+        out[y * w + x] = s / d;
+        s += tmp[Math.min(h - 1, y + rad + 1) * w + x] - tmp[Math.max(0, y - rad) * w + x];
+      }
+    }
+    return out;
+  }
+
+  // Filtro de Kuwahara (4 quadrantes, O(1) por pixel com imagens integrais): manchas de tinta com bordas preservadas
+  function paintKuwahara(px, w, h, r) {
+    const W1 = w + 1, N = W1 * (h + 1);
+    const iR = new Float64Array(N), iG = new Float64Array(N), iB = new Float64Array(N), iL = new Float64Array(N), iQ = new Float64Array(N);
+    for (let y = 0; y < h; y++) {
+      let sr = 0, sg = 0, sb = 0, sl = 0, sq = 0;
+      const row = (y + 1) * W1, up = y * W1;
+      for (let x = 0; x < w; x++) {
+        const i = (y * w + x) * 4, R = px[i], G = px[i + 1], B = px[i + 2], L = .299 * R + .587 * G + .114 * B;
+        sr += R; sg += G; sb += B; sl += L; sq += L * L;
+        const k = row + x + 1, u = up + x + 1;
+        iR[k] = iR[u] + sr; iG[k] = iG[u] + sg; iB[k] = iB[u] + sb; iL[k] = iL[u] + sl; iQ[k] = iQ[u] + sq;
+      }
+    }
+    const out = new Uint8ClampedArray(px.length);
+    for (let y = 0; y < h; y++) {
+      for (let x = 0; x < w; x++) {
+        let best = 1e18, bx0 = 0, bx1 = 0, by0 = 0, by1 = 0;
+        for (let q = 0; q < 4; q++) {
+          const x0 = Math.max(0, (q & 1) ? x : x - r), x1 = Math.min(w - 1, (q & 1) ? x + r : x);
+          const y0 = Math.max(0, (q & 2) ? y : y - r), y1 = Math.min(h - 1, (q & 2) ? y + r : y);
+          const a = (y1 + 1) * W1, b = y0 * W1, c = x1 + 1, d = x0;
+          const n = (x1 - x0 + 1) * (y1 - y0 + 1);
+          const sl = iL[a + c] - iL[b + c] - iL[a + d] + iL[b + d];
+          const sq = iQ[a + c] - iQ[b + c] - iQ[a + d] + iQ[b + d];
+          const v = sq / n - (sl / n) * (sl / n);
+          if (v < best) { best = v; bx0 = x0; bx1 = x1; by0 = y0; by1 = y1; }
+        }
+        const a = (by1 + 1) * W1, b = by0 * W1, c = bx1 + 1, d = bx0, n = (bx1 - bx0 + 1) * (by1 - by0 + 1), o = (y * w + x) * 4;
+        out[o] = (iR[a + c] - iR[b + c] - iR[a + d] + iR[b + d]) / n;
+        out[o + 1] = (iG[a + c] - iG[b + c] - iG[a + d] + iG[b + d]) / n;
+        out[o + 2] = (iB[a + c] - iB[b + c] - iB[a + d] + iB[b + d]) / n;
+        out[o + 3] = px[o + 3];
+      }
+    }
+    return out;
+  }
+
+  // Constrói a pintura base (cara): Kuwahara em 2 passes + pinceladas na direção dos traços + detalhe da foto
+  function paintBuild(px, w, h, r, S, D) {
+    let cur = paintKuwahara(px, w, h, r);
+    cur = paintKuwahara(cur, w, h, Math.max(2, Math.round(r * .55)));
+    const n = w * h;
+
+    // campo de orientação (tensor de estrutura) para as pinceladas seguirem os contornos do rosto
+    const L = new Float32Array(n);
+    for (let p = 0, i = 0; p < n; p++, i += 4) L[p] = .299 * cur[i] + .587 * cur[i + 1] + .114 * cur[i + 2];
+    const Jxx = new Float32Array(n), Jxy = new Float32Array(n), Jyy = new Float32Array(n);
+    for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) {
+      const p = y * w + x;
+      const gx = (L[p - w + 1] + 2 * L[p + 1] + L[p + w + 1]) - (L[p - w - 1] + 2 * L[p - 1] + L[p + w - 1]);
+      const gy = (L[p + w - 1] + 2 * L[p + w] + L[p + w + 1]) - (L[p - w - 1] + 2 * L[p - w] + L[p - w + 1]);
+      Jxx[p] = gx * gx; Jxy[p] = gx * gy; Jyy[p] = gy * gy;
+    }
+    const tr = Math.max(2, Math.round(r * 1.3));
+    const bxx = paintBlur(Jxx, w, h, tr), bxy = paintBlur(Jxy, w, h, tr), byy = paintBlur(Jyy, w, h, tr);
+    const ang = new Float32Array(n), coh = new Float32Array(n), mag = new Float32Array(n);
+    let msum = 0;
+    for (let p = 0; p < n; p++) {
+      const dd = bxx[p] - byy[p], tt = bxx[p] + byy[p];
+      ang[p] = .5 * Math.atan2(2 * bxy[p], dd) + Math.PI / 2;
+      coh[p] = tt > 1e-3 ? Math.sqrt(dd * dd + 4 * bxy[p] * bxy[p]) / tt : 0;
+      mag[p] = Math.sqrt(tt); msum += mag[p];
+    }
+    const meanMag = msum / n;
+
+    const cv = document.createElement('canvas');
+    cv.width = w; cv.height = h;
+    const c = cv.getContext('2d', { willReadFrequently: true });
+    c.putImageData(new ImageData(cur, w, h), 0, 0);
+
+    if (S > 0) {
+      let seed = (w * 73856093 ^ h * 19349663 ^ r * 83492791) >>> 0;
+      const rnd = () => ((seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296);
+      const bs = Math.max(2, r * 1.3);
+      const cnt = Math.min(130000, Math.round(n / (bs * bs) * (.5 + 2.2 * S)));
+      const al = (.3 + .5 * S).toFixed(2);
+      c.lineCap = 'round';
+      const stroke = (x, y, wd, len) => {
+        const p = (y | 0) * w + (x | 0);
+        const a = ang[p] + (1 - coh[p]) * (rnd() - .5) * 1.6;
+        const l = len * (.55 + .45 * coh[p]) * .5, dx = Math.cos(a) * l, dy = Math.sin(a) * l;
+        const i = p * 4, j = (rnd() - .5) * 22 * S;
+        c.strokeStyle = `rgba(${(cur[i] + j) | 0},${(cur[i + 1] + j) | 0},${(cur[i + 2] + j) | 0},${al})`;
+        c.lineWidth = wd;
+        c.beginPath(); c.moveTo(x - dx, y - dy); c.lineTo(x + dx, y + dy); c.stroke();
+      };
+      for (let i = 0; i < cnt; i++)
+        stroke(rnd() * (w - 1), rnd() * (h - 1), bs * (.8 + .6 * rnd()), bs * 2.6 * (.6 + .8 * rnd()));
+      // pinceladas finas só onde há traços (olhos, sobrancelhas, boca, cabelo)
+      const cnt2 = Math.round(cnt * .7);
+      let done = 0;
+      for (let t = 0; t < cnt2 * 4 && done < cnt2; t++) {
+        const x = rnd() * (w - 1), y = rnd() * (h - 1);
+        if (mag[(y | 0) * w + (x | 0)] < meanMag * 1.3) continue;
+        stroke(x, y, bs * .4 * (.8 + .5 * rnd()), bs * 1.3 * (.6 + .8 * rnd()));
+        done++;
+      }
+    }
+
+    // devolve nitidez dos traços a partir da foto original (olhos, cílios, textura de pele)
+    const img = c.getImageData(0, 0, w, h), d = img.data;
+    if (D > 0) {
+      const Lo = new Float32Array(n);
+      for (let p = 0, i = 0; p < n; p++, i += 4) Lo[p] = .299 * px[i] + .587 * px[i + 1] + .114 * px[i + 2];
+      const Lb = paintBlur(Lo, w, h, Math.max(1, Math.round(r * .45)));
+      const gain = D * 1.5;
+      for (let p = 0, i = 0; p < n; p++, i += 4) {
+        const dv = (Lo[p] - Lb[p]) * gain;
+        d[i] += dv; d[i + 1] += dv; d[i + 2] += dv;
+      }
+    }
+    c.putImageData(img, 0, 0);
+    return cv;
+  }
+
+  // Craquelê: rachaduras mais verticais (como tábua/verniz envelhecido), com ramificações e brilho na borda
+  function paintCracks(c, w, h, amt) {
+    let seed = (w * 2654435761 ^ h * 1597334677) >>> 0;
+    const rnd = () => ((seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296);
+    const lw = Math.max(.6, Math.min(w, h) / 1000);
+    const paths = [];
+    // cada rachadura tem uma direção-base; o desvio é limitado (não acumula), então fica reta e quase vertical
+    const walk = (x, y, a0, steps, depth) => {
+      const pts = [[x, y]];
+      for (let s = 0; s < steps; s++) {
+        const ang = a0 + (rnd() - .5) * .42;
+        const L = lw * (3 + rnd() * 6);
+        x += Math.cos(ang) * L; y += Math.sin(ang) * L;
+        pts.push([x, y]);
+        if (depth < 1 && rnd() < .09) walk(x, y, a0 + (rnd() < .5 ? -1 : 1) * (.7 + rnd() * .5), Math.floor(steps * .35) + 2, depth + 1);
+        if (x < 0 || y < 0 || x > w || y > h) break;
+      }
+      paths.push(pts);
+    };
+    const n = Math.round(Math.sqrt(w * h) * 1.6 * amt);
+    for (let i = 0; i < n; i++) {
+      const roll = rnd();
+      const a = roll < .84 ? Math.PI / 2 + (rnd() - .5) * .3          // vertical
+              : roll < .94 ? (rnd() - .5) * .25                       // horizontal curta (conecta as verticais)
+              : rnd() * Math.PI;
+      const steps = roll < .84 ? 6 + Math.floor(rnd() * 16) : 3 + Math.floor(rnd() * 6);
+      walk(rnd() * w, rnd() * h, a + (rnd() < .5 ? Math.PI : 0), steps, 0);
+    }
+    c.save();
+    c.lineCap = 'round'; c.lineJoin = 'round';
+    const draw = (ox, style, wd, op) => {
+      c.globalCompositeOperation = op; c.strokeStyle = style; c.lineWidth = wd;
+      c.beginPath();
+      for (const pts of paths) { c.moveTo(pts[0][0] + ox, pts[0][1]); for (let k = 1; k < pts.length; k++) c.lineTo(pts[k][0] + ox, pts[k][1]); }
+      c.stroke();
+    };
+    draw(lw * .9, `rgba(255,232,190,${(.08 + .16 * amt).toFixed(2)})`, lw * .7, 'source-over');
+    draw(0, `rgba(48,28,14,${(.22 + .33 * amt).toFixed(2)})`, lw * .85, 'multiply');
+    c.restore();
+  }
+
+  // Textura de veios verticais + grão fino (aspecto de tela/madeira)
+  function paintGrain(c, w, h, a) {
+    const cv = document.createElement('canvas');
+    cv.width = w; cv.height = h;
+    const gc = cv.getContext('2d'), id = gc.createImageData(w, h), d = id.data;
+    let seed = 12345;
+    const rnd = () => ((seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296);
+    const cn = new Float32Array(w + 2), cs = new Float32Array(w);
+    for (let x = 0; x < w + 2; x++) cn[x] = rnd();
+    for (let x = 0; x < w; x++) cs[x] = (cn[x] + cn[x + 1] + cn[x + 2]) / 3;
+    const vn = new Float32Array(Math.ceil(h / 6) + 2);
+    for (let i = 0; i < vn.length; i++) vn[i] = rnd();
+    for (let y = 0; y < h; y++) {
+      const vy = .55 + .9 * vn[(y / 6) | 0];
+      for (let x = 0; x < w; x++) {
+        const v = Math.max(0, Math.min(255, 128 + (cs[x] - .5) * 2.6 * vy * 70 + (rnd() - .5) * 26)), i = (y * w + x) * 4;
+        d[i] = d[i + 1] = d[i + 2] = v; d[i + 3] = 255;
+      }
+    }
+    gc.putImageData(id, 0, 0);
+    c.save();
+    c.globalCompositeOperation = 'overlay';
+    c.globalAlpha = Math.min(1, a * .8);
+    c.drawImage(cv, 0, 0);
+    c.restore();
+  }
+
+  function applyPaint(full = false) {
+    if (!state.paint) return;
+    const src = clone(canvas), sw = src.width, sh = src.height;
+    const maxSide = full ? 1800 : 1000;
+    const sc = Math.min(1, maxSide / Math.max(sw, sh));
+    const w = Math.max(16, Math.round(sw * sc)), h = Math.max(16, Math.round(sh * sc));
+    const work = document.createElement('canvas');
+    work.width = w; work.height = h;
+    const wc = work.getContext('2d', { willReadFrequently: true });
+    wc.drawImage(src, 0, 0, w, h);
+    const px = wc.getImageData(0, 0, w, h).data;
+
+    let fp = 0;
+    const stp = Math.max(4, ((px.length / 4 / 700) | 0) * 4);
+    for (let i = 0; i < px.length; i += stp) fp = (fp * 31 + px[i] + px[i + 1] * 3 + px[i + 2] * 7) % 1000003;
+    const r = Math.max(2, Math.round(state.paintSize * Math.sqrt(w * h) / 1100));
+    const key = [w, h, r, state.paintStroke, state.paintDetail, fp].join('|');
+    let base;
+    if (paintCache && paintCache.key === key) base = paintCache.base;
+    else { base = paintBuild(px, w, h, r, state.paintStroke / 100, state.paintDetail / 100); paintCache = { key, base }; }
+
+    const out = document.createElement('canvas');
+    out.width = w; out.height = h;
+    const oc = out.getContext('2d', { willReadFrequently: true });
+    oc.drawImage(base, 0, 0);
+
+    // tom quente (sépia dourado com a cor original parcialmente preservada)
+    const m = state.paintWarm / 100 * .7;
+    if (m > 0) {
+      const id = oc.getImageData(0, 0, w, h), d = id.data, sat = 1 + .3 * m;
+      for (let i = 0; i < d.length; i += 4) {
+        const R = d[i], G = d[i + 1], B = d[i + 2], L = .299 * R + .587 * G + .114 * B;
+        const r2 = R * (1 - m) + (L * 1.08 + 10) * m, g2 = G * (1 - m) + (L * .94 + 4) * m, b2 = B * (1 - m) + L * .72 * m;
+        const L2 = .299 * r2 + .587 * g2 + .114 * b2;
+        d[i] = L2 + (r2 - L2) * sat; d[i + 1] = L2 + (g2 - L2) * sat; d[i + 2] = L2 + (b2 - L2) * sat;
+      }
+      oc.putImageData(id, 0, 0);
+    }
+    if (state.paintCrack > 0) paintCracks(oc, w, h, state.paintCrack / 100);
+    if (state.paintGrain > 0) paintGrain(oc, w, h, state.paintGrain / 100);
+
+    // respeita transparência (fundo removido)
+    oc.globalCompositeOperation = 'destination-in';
+    oc.drawImage(work, 0, 0);
+    oc.globalCompositeOperation = 'source-over';
+    ctx.clearRect(0, 0, sw, sh);
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(out, 0, 0, sw, sh);
+  }
+
+  // ---- Cenário Art Déco: leque/sol, arcos, degraus, lótus e moldura (atrás e à frente do retrato) ----
+  const PAL_MONO = {
+    bg: '#0e0e10', fills: ['#161618', '#2f2f32', '#58585c', '#8f8f94', '#c9c9cd', '#ececee'],
+    line: '#efefef', soft: 'rgba(239,239,239,.28)', outline: '#0a0a0b', cols: ['#3a3a3d', '#8d8d92', '#d8d8dc', '#3a3a3d', '#8d8d92'],
+    petalA: '#cfcfd3', petalB: '#7d7d82'
+  };
+  const PAL_GOLD = {
+    bg: '#0b0b0d', fills: ['#0f7a6c', '#1c4a86', '#a3263f', '#14583f', '#d6ae58', '#e9dcb0'],
+    line: '#d6ae58', soft: 'rgba(222,182,92,.32)', outline: '#c99b3f', cols: ['#0f7a6c', '#1c4a86', '#a3263f', '#0f7a6c', '#d6ae58'],
+    petalA: '#d6ae58', petalB: '#a3263f'
+  };
+
+  // área ocupada pelo retrato (pixels opacos) -> onde fica a cabeça e o centro do leque
+  function sceneBox(c, W, H) {
+    const d = c.getImageData(0, 0, W, H).data, st = Math.max(2, Math.round(Math.min(W, H) / 300));
+    let minX = W, maxX = 0, minY = H, maxY = 0, opq = 0, tot = 0;
+    for (let y = 0; y < H; y += st) for (let x = 0; x < W; x += st) {
+      tot++;
+      if (d[(y * W + x) * 4 + 3] > 128) { opq++; if (x < minX) minX = x; if (x > maxX) maxX = x; if (y < minY) minY = y; if (y > maxY) maxY = y; }
+    }
+    const has = tot > 0 && (tot - opq) / tot > .02 && opq > 20;
+    if (!has) return { has: false, cx: W / 2, cy: H * .32, R: Math.min(W, H) * .22 };
+    const bh = maxY - minY, top = minY + bh * .2;
+    let sx = 0, n = 0;
+    for (let y = minY; y < top; y += st) for (let x = 0; x < W; x += st)
+      if (d[(y * W + x) * 4 + 3] > 128) { sx += x; n++; }
+    return { has: true, cx: n ? sx / n : (minX + maxX) / 2, cy: minY + bh * .2, R: Math.max(Math.min((maxX - minX) * .3, bh * .2), Math.min(W, H) * .08) };
+  }
+
+  function drawSceneBack(c, W, H, box, P, fan, yOff) {
+    const m = Math.min(W, H);
+    const cx = box.cx, cy = box.cy + yOff * H / 100, R = box.R;
+    c.save();
+    const g = c.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, P.bg); g.addColorStop(1, P.bg);
+    c.fillStyle = g; c.fillRect(0, 0, W, H);
+    c.lineJoin = 'round';
+    const lw = Math.max(1, m * .0028);
+
+    // raios finos que saem do halo até as bordas
+    c.strokeStyle = P.soft; c.lineWidth = lw * .8;
+    const far = Math.hypot(W, H);
+    for (let i = 0; i <= 28; i++) {
+      const a = Math.PI * 1.04 + i / 28 * Math.PI * .92;
+      c.beginPath(); c.moveTo(cx + Math.cos(a) * R * 1.2, cy + Math.sin(a) * R * 1.2); c.lineTo(cx + Math.cos(a) * far, cy + Math.sin(a) * far); c.stroke();
+    }
+
+    // leque escalonado (trapézios), duas camadas
+    const rays = 15, a0 = Math.PI * 1.02, a1 = Math.PI * 1.98, st = (a1 - a0) / rays;
+    const Rin = R * 1.1, F = .55 + .9 * fan;
+    const wedge = (r0, r1, aa, ab) => {
+      c.beginPath();
+      c.moveTo(cx + Math.cos(aa) * r0, cy + Math.sin(aa) * r0);
+      c.lineTo(cx + Math.cos(aa) * r1, cy + Math.sin(aa) * r1);
+      c.lineTo(cx + Math.cos(ab) * r1, cy + Math.sin(ab) * r1);
+      c.lineTo(cx + Math.cos(ab) * r0, cy + Math.sin(ab) * r0);
+      c.closePath();
+    };
+    c.strokeStyle = P.line; c.lineWidth = lw;
+    for (let i = 0; i < rays; i++) {
+      const aa = a0 + i * st, ab = aa + st, mid = Math.abs(i - (rays - 1) / 2) / ((rays - 1) / 2);
+      const out1 = Rin + R * (.55 + (i % 2 ? .35 : .75) * (1 - .35 * mid)) * F;
+      c.fillStyle = P.fills[(i * 2 + 1) % P.fills.length]; wedge(Rin, out1, aa, ab); c.fill(); c.stroke();
+      if (i % 2 === 0) {
+        const out2 = out1 + R * (.45 + .5 * (1 - mid)) * F;
+        c.fillStyle = P.fills[(i + 3) % P.fills.length]; wedge(out1, out2, aa + st * .12, ab - st * .12); c.fill(); c.stroke();
+      }
+    }
+    // arcos concêntricos
+    c.strokeStyle = P.line;
+    for (let k = 0; k < 3; k++) {
+      c.lineWidth = lw * (1.6 - k * .35);
+      c.beginPath(); c.arc(cx, cy, Rin * (.92 - k * .09) , Math.PI * 1.0, Math.PI * 2.0); c.stroke();
+    }
+    // degraus (arranha-céu) nos cantos superiores
+    for (const side of [0, 1]) {
+      for (let k = 0; k < 5; k++) {
+        const s = m * (.22 - k * .04), x = side ? W - s : 0, hh = s * 1.7;
+        c.fillStyle = P.fills[(k * 2 + side) % P.fills.length];
+        c.fillRect(x, 0, s, hh);
+        c.strokeStyle = P.line; c.lineWidth = lw; c.strokeRect(x, 0, s, hh);
+      }
+    }
+    c.restore();
+  }
+
+  function drawLotus(c, W, H, P) {
+    const m = Math.min(W, H), cx = W / 2, by = H - m * .065, L = m * .19;
+    c.save(); c.lineJoin = 'round'; c.lineWidth = Math.max(1, m * .0028); c.strokeStyle = P.line;
+    const petal = (ang, len, wid, fill) => {
+      c.save(); c.translate(cx, by); c.rotate(ang);
+      c.beginPath(); c.moveTo(0, 0); c.quadraticCurveTo(-wid, -len * .55, 0, -len); c.quadraticCurveTo(wid, -len * .55, 0, 0); c.closePath();
+      c.fillStyle = fill; c.fill(); c.stroke();
+      c.beginPath(); c.moveTo(0, -len * .12); c.lineTo(0, -len * .85); c.stroke();
+      c.restore();
+    };
+    for (const k of [-4, -3, 3, 4]) petal(k * .3, L * .85, L * .2, P.petalB);
+    for (const k of [-2, -1, 1, 2]) petal(k * .3, L * .98, L * .22, P.petalA);
+    petal(0, L * 1.12, L * .24, P.petalA);
+    // base
+    c.fillStyle = P.fills[0]; c.fillRect(cx - L * .55, by - 1, L * 1.1, L * .08); c.strokeRect(cx - L * .55, by - 1, L * 1.1, L * .08);
+    c.restore();
+  }
+
+  function applyScene() {
+    if (!state.scene) return;
+    const W = canvas.width, H = canvas.height, m = Math.min(W, H);
+    const P = state.sceneMode === 'gold' ? PAL_GOLD : PAL_MONO;
+    const subj = clone(canvas);
+    const box = sceneBox(subj.getContext('2d', { willReadFrequently: true }), W, H);
+    const bg = document.createElement('canvas');
+    bg.width = W; bg.height = H;
+    const b = bg.getContext('2d');
+    drawSceneBack(b, W, H, box, P, state.sceneFan / 100, state.sceneY);
+    if (box.has) {
+      // contorno do retrato (silhueta ao redor da pessoa)
+      const sil = document.createElement('canvas');
+      sil.width = W; sil.height = H;
+      const sc = sil.getContext('2d');
+      sc.drawImage(subj, 0, 0);
+      sc.globalCompositeOperation = 'source-in';
+      sc.fillStyle = P.outline; sc.fillRect(0, 0, W, H);
+      const lw = Math.max(1.5, m * .0045);
+      for (let k = 0; k < 12; k++) { const a = k / 12 * Math.PI * 2; b.drawImage(sil, Math.cos(a) * lw, Math.sin(a) * lw); }
+    }
+    ctx.save();
+    ctx.globalCompositeOperation = 'destination-over';
+    ctx.drawImage(bg, 0, 0);
+    ctx.restore();
+    if (state.sceneLotus) drawLotus(ctx, W, H, P);
+    if (state.sceneFrame) drawDecoFrame(ctx, W, H, P);
+  }
+
+  // Recorte automático de fundo liso: parte das bordas da foto e remove a cor predominante
+  function autoCutBackground() {
+    if (!loaded) return toast('Carregue uma imagem');
+    const w = original.width, h = original.height;
+    const img = octx.getImageData(0, 0, w, h), d = img.data;
+    const rs = [], gs = [], bs = [], step = Math.max(1, Math.round((w + h) / 300));
+    const border = [];
+    for (let x = 0; x < w; x += step) { border.push(x, (h - 1) * w + x); }
+    for (let y = 0; y < h; y += step) { border.push(y * w, y * w + w - 1); }
+    for (const p of border) { rs.push(d[p * 4]); gs.push(d[p * 4 + 1]); bs.push(d[p * 4 + 2]); }
+    const med = a => { a.sort((x, y) => x - y); return a[a.length >> 1]; };
+    const ref = [med(rs), med(gs), med(bs)];
+    const tol = +$('#sceneTol').value * 2.55;
+    const seen = new Uint8Array(w * h), q = new Int32Array(w * h);
+    let head = 0, tail = 0;
+    const match = p => { const i = p * 4; return d[i + 3] >= 10 && Math.hypot(d[i] - ref[0], d[i + 1] - ref[1], d[i + 2] - ref[2]) <= tol; };
+    const add = p => { if (!seen[p] && match(p)) { seen[p] = 1; q[tail++] = p; } };
+    for (const p of border) add(p);
+    while (head < tail) {
+      const p = q[head++], x = p % w, y = (p / w) | 0;
+      if (x > 0) add(p - 1); if (x < w - 1) add(p + 1); if (y > 0) add(p - w); if (y < h - 1) add(p + w);
+    }
+    if (tail < w * h * .02) return toast('O fundo não é liso o bastante para recorte automático. Use "Remover fundo" ou outra foto.');
+    if (tail > w * h * .92) return toast('Tolerância alta demais: quase a foto inteira seria removida.');
+    save();
+    // alarga 1 px para comer o halo de borda
+    const kill = [];
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      const p = y * w + x;
+      if (seen[p]) continue;
+      if ((x > 0 && seen[p - 1]) || (x < w - 1 && seen[p + 1]) || (y > 0 && seen[p - w]) || (y < h - 1 && seen[p + w])) kill.push(p);
+    }
+    for (let p = 0; p < seen.length; p++) if (seen[p]) d[p * 4 + 3] = 0;
+    for (const p of kill) d[p * 4 + 3] = 0;
+    octx.putImageData(img, 0, 0);
+    cartoonCache = null; cartoonCacheKey = '';
+    dirty = true;
+    render();
+    toast('Fundo recortado (' + Math.round(tail / (w * h) * 100) + '% da imagem). Use desfazer se necessário.');
   }
 
   function applyArtDecoPro(full=false){
@@ -1321,6 +1792,8 @@ input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
     base();
     if (state.facefacet) {
       applyFacet(full);
+    } else if (state.paint) {
+      applyPaint(full);
     } else {
       cartoon(full);
       applyArtDecoPro(full);
@@ -1330,8 +1803,11 @@ input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
     applyMosaic();
     applyGrain();
     applyArtEffects();
+    applyScene();
     layoutCanvas();
-    $('#status').textContent = state.facefacet
+    $('#status').textContent = (state.paint && !state.facefacet)
+      ? `Pintura processada em ${Math.round(performance.now() - t)} ms${full ? ' (qualidade máxima)' : ' (prévia)'}`
+      : state.facefacet
       ? `Facetado processado em ${Math.round(performance.now() - t)} ms${full ? ' (qualidade máxima)' : ' (prévia)'}`
       : state.cartoon
       ? `Cartoon processado em ${Math.round(performance.now() - t)} ms${full ? ' (qualidade máxima)' : ' (prévia)'}`
@@ -1431,6 +1907,17 @@ input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
   [['facetDetail',' px'],['facetAdapt','%'],['facetRelief','%'],['facetContrast','%'],['facetVar','%'],['facetLevels',''],['facetOutline','%']].forEach(([id,u])=>$('#'+id).addEventListener('input',e=>{state[id]=+e.target.value;$('#'+id+'Out').value=e.target.value+u;dirty=true;if(state.facefacet)scheduleRender(40)}));
   [['facetJewel','%'],['facetGold','%']].forEach(([id,u])=>$('#'+id).addEventListener('input',e=>{state[id]=+e.target.value;$('#'+id+'Out').value=e.target.value+u;dirty=true;if(state.facefacet)scheduleRender(40)}));
   ['facetGoldLine','facetFrame'].forEach(id=>$('#'+id).addEventListener('change',e=>{state[id]=e.target.checked;dirty=true;if(state.facefacet)scheduleRender(20)}));
+  $('#scene').addEventListener('change', e => {
+    save(); state.scene = e.target.checked; dirty = true; scheduleRender(20);
+    if (state.scene) toast('Cenário ativado. Para ver o fundo atrás da pessoa, recorte o fundo.');
+  });
+  $('#sceneMode').addEventListener('change', e => { state.sceneMode = e.target.value; dirty = true; if (state.scene) scheduleRender(20); });
+  ['sceneLotus','sceneFrame'].forEach(id => $('#'+id).addEventListener('change', e => { state[id] = e.target.checked; dirty = true; if (state.scene) scheduleRender(20); }));
+  [['sceneFan','%'],['sceneY','']].forEach(([id,u]) => $('#'+id).addEventListener('input', e => { state[id] = +e.target.value; $('#'+id+'Out').value = e.target.value + u; dirty = true; if (state.scene) scheduleRender(40); }));
+  $('#sceneTol').addEventListener('input', e => { state.sceneTol = +e.target.value; $('#sceneTolOut').value = e.target.value; });
+  $('#sceneCut').addEventListener('click', autoCutBackground);
+  $('#paint').addEventListener('change', e => { save(); state.paint = e.target.checked; dirty = true; scheduleRender(20); });
+  [['paintSize',''],['paintStroke','%'],['paintDetail','%'],['paintWarm','%'],['paintCrack','%'],['paintGrain','%']].forEach(([id,u])=>$('#'+id).addEventListener('input',e=>{state[id]=+e.target.value;$('#'+id+'Out').value=e.target.value+u;dirty=true;if(state.paint)scheduleRender(60)}));
   $('#facetMono').addEventListener('change', e => { state.facetMono = e.target.checked; dirty = true; if (state.facefacet) scheduleRender(20); });
 
   [['decoFidelity','%'],['decoShadow','%'],['decoClean','%']].forEach(([id,u])=>$('#'+id).addEventListener('input',e=>{state[id]=+e.target.value;$('#'+id+'Out').value=e.target.value+u;dirty=true;scheduleRender(45)}));
@@ -1487,6 +1974,9 @@ input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
     geometric: { geometric: true, geoSize: 32, geoColors: 10, geoLines: 55, geoSat: 145, geoIrregular: 55, contrast: 108, saturate: 115 },
     artdeco:{artdeco:true,decoColors:8,decoEdges:82,decoGold:60,decoFacet:40,decoTexture:16,contrast:115,saturate:120},
     artdecopro:{artdecoPro:true,artdeco:false,decoColors:7,decoEdges:88,decoGold:54,decoFacet:18,decoTexture:12,decoFidelity:58,decoShadow:72,decoClean:82,contrast:122,saturate:112},
+    decoprata:{facefacet:true,facetDetail:42,facetAdapt:75,facetRelief:55,facetContrast:72,facetVar:30,facetLevels:12,facetOutline:88,facetMono:true,scene:true,sceneMode:'mono',sceneFan:70,sceneLotus:true,sceneFrame:true,contrast:112},
+    decoouro:{facefacet:true,facetDetail:60,facetAdapt:60,facetRelief:40,facetContrast:55,facetVar:18,facetLevels:10,facetOutline:88,facetMono:false,facetJewel:70,facetGold:45,facetGoldLine:true,scene:true,sceneMode:'gold',sceneFan:70,sceneLotus:true,sceneFrame:true,contrast:110,saturate:130},
+    pintura:{paint:true,paintSize:5,paintStroke:60,paintDetail:65,paintWarm:50,paintCrack:35,paintGrain:30,contrast:120,saturate:125},
     vitral:{facefacet:true,facetDetail:62,facetAdapt:60,facetRelief:40,facetContrast:55,facetVar:18,facetLevels:10,facetOutline:88,facetMono:false,facetJewel:70,facetGold:45,facetGoldLine:true,facetFrame:true,contrast:110,saturate:130},
     facefacet:{facefacet:true,facetDetail:50,facetAdapt:70,facetRelief:60,facetContrast:72,facetVar:40,facetLevels:12,facetOutline:80,facetMono:false,contrast:112}
   };
@@ -1774,7 +2264,7 @@ input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
       state.brightness !== 100 || state.contrast !== 100 ||
       state.saturate !== 100 || state.sepia || state.grayscale ||
       state.blur || state.grain || state.crackle || state.vignette ||
-      state.hue || state.invert || state.mosaic || state.cartoon || state.geometric || state.artdeco || state.artdecoPro || state.facefacet;
+      state.hue || state.invert || state.mosaic || state.cartoon || state.geometric || state.artdeco || state.artdecoPro || state.facefacet || state.paint || state.scene;
     if (!hasAdj) return;
     toast('Atenção: pintar aplica os ajustes atuais de forma permanente.');
     sessionStorage.setItem(BAKE_WARN_KEY, '1');
