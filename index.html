@@ -72,7 +72,16 @@ header{display:flex;align-items:center;justify-content:space-between;padding:0 1
 .control label,.control output{font-size:12px}
 .head{display:flex;justify-content:space-between;margin-bottom:5px}
 .head output{color:var(--cyan)}
-input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:22px;margin:0;background:transparent;cursor:pointer;touch-action:pan-y;--p:50%}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:99px;background:linear-gradient(90deg,var(--accent) var(--p),#2b3a57 var(--p))}
+input[type=range]::-moz-range-track{height:6px;border-radius:99px;background:#2b3a57}
+input[type=range]::-moz-range-progress{height:6px;border-radius:99px;background:var(--accent)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:16px;height:16px;margin-top:-5px;border-radius:50%;background:#fff;border:2px solid var(--accent);box-shadow:0 1px 4px #0008;transition:transform .12s ease,box-shadow .12s ease}
+input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid var(--accent);box-shadow:0 1px 4px #0008;transition:transform .12s ease,box-shadow .12s ease}
+input[type=range]:hover::-webkit-slider-thumb{transform:scale(1.15)}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(1.3);box-shadow:0 0 0 6px #7657ff33,0 1px 4px #0008}
+input[type=range]:hover::-moz-range-thumb{transform:scale(1.15)}
+input[type=range]:active::-moz-range-thumb{transform:scale(1.3);box-shadow:0 0 0 6px #7657ff33,0 1px 4px #0008}
 .select,.text,.color{width:100%;background:#0d1526;color:var(--text);border:1px solid var(--line);border-radius:8px;padding:8px}
 .color{height:40px;padding:3px}
 .swatches{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px;min-height:22px}
@@ -244,7 +253,7 @@ input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
       <div class="view" id="view">
         <div class="content" id="content">
           <div class="crop" id="crop"></div>
-          <div class="shell" id="shell"><canvas id="canvas"></canvas></div>
+          <div class="shell" id="shell"><canvas id="canvas"></canvas><canvas id="draftView" style="position:absolute;left:0;top:0;width:100%;height:100%;display:none;pointer-events:none"></canvas></div>
         </div>
         <div class="empty" id="empty"><div><div style="font-size:50px">◫</div><b>Carregue uma fotografia</b></div></div>
       </div>
@@ -368,8 +377,11 @@ input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
 
   const $ = s => document.querySelector(s);
   const $$ = s => document.querySelectorAll(s);
-  const canvas = $('#canvas');
-  const ctx = canvas.getContext('2d');
+  let canvas = $('#canvas');
+  let ctx = canvas.getContext('2d');
+  const draftCanvas = document.getElementById('draftView');
+  const draftCtx = draftCanvas.getContext('2d');
+  let drawScale = 1;
   const original = document.createElement('canvas');
   const octx = original.getContext('2d');
 
@@ -612,6 +624,7 @@ input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
     $('#edgesOut').value = state.edges + '%';
     $('#colorsOut').value = state.colors;
     $('#smoothOut').value = state.smooth + '%';
+    fillAllRanges();
   }
 
   // ---- Preferências persistidas ----
@@ -735,13 +748,13 @@ input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
   // ---- Render ----
   function base() {
     const swap = Math.abs(rotation) % 180 === 90;
-    canvas.width = swap ? original.height : original.width;
-    canvas.height = swap ? original.width : original.height;
+    canvas.width = Math.max(1, Math.round((swap ? original.height : original.width) * drawScale));
+    canvas.height = Math.max(1, Math.round((swap ? original.width : original.height) * drawScale));
     ctx.save();
     ctx.translate(canvas.width / 2, canvas.height / 2);
     ctx.rotate(rotation * Math.PI / 180);
-    ctx.scale(flip, 1);
-    ctx.filter = `brightness(${state.brightness}%) contrast(${state.contrast}%) saturate(${state.saturate}%) sepia(${state.sepia}%) grayscale(${state.grayscale}%) blur(${state.blur}px) hue-rotate(${state.hue}deg) invert(${state.invert}%)`;
+    ctx.scale(flip * drawScale, drawScale);
+    ctx.filter = `brightness(${state.brightness}%) contrast(${state.contrast}%) saturate(${state.saturate}%) sepia(${state.sepia}%) grayscale(${state.grayscale}%) blur(${state.blur * drawScale}px) hue-rotate(${state.hue}deg) invert(${state.invert}%)`;
     if (state.blur > 0) {
       const b = state.blur;
       for (const [dx, dy] of [[-b,0],[b,0],[0,-b],[0,b],[-b,-b],[b,-b],[-b,b],[b,b]]) {
@@ -757,7 +770,7 @@ input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
     if (!state.cartoon) return;
     const key = JSON.stringify({
       w: original.width, h: original.height,
-      rotation, flip, state, full
+      rotation, flip, state, full, draftMode
     });
     if (cartoonCache && cartoonCacheKey === key) {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -765,7 +778,7 @@ input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
       return;
     }
     const source = clone(canvas);
-    const maxSide = full ? Math.max(canvas.width, canvas.height) : PREVIEW_MAX;
+    const maxSide = full ? Math.max(canvas.width, canvas.height) : (draftMode ? DRAFT_SIDE : PREVIEW_MAX);
     const scale = Math.min(1, maxSide / Math.max(canvas.width, canvas.height));
     const work = document.createElement('canvas');
     work.width = Math.max(1, Math.round(canvas.width * scale));
@@ -953,7 +966,7 @@ input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
   function applyFacet(full = false) {
     if (!state.facefacet) return;
     const src = clone(canvas), sw = src.width, sh = src.height;
-    const maxSide = full ? Math.max(sw, sh) : 1100;
+    const maxSide = full ? Math.max(sw, sh) : (draftMode ? DRAFT_SIDE : 1100);
     const sc = Math.min(1, maxSide / Math.max(sw, sh));
     const w = Math.max(8, Math.round(sw * sc)), h = Math.max(8, Math.round(sh * sc));
     const work = document.createElement('canvas');
@@ -1094,22 +1107,32 @@ input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
     if (ol > 0) {
       const lw = Math.max(.6, maxCell * .02 * (.6 + ol * .8));
       oc.lineWidth = lw;
+      const NB = 14, buckets = Array.from({ length: NB + 1 }, () => []);
       for (const [p, q, t1, t2] of edgeMap.values()) {
         const dt = t2 >= 0 ? Math.abs(tone[t1] - tone[t2]) : 40;
         const al = ol * (.2 + .8 * Math.min(1, dt / 55));
         if (al < .03) continue;
-        oc.strokeStyle = `rgba(8,10,14,${al.toFixed(3)})`;
-        oc.beginPath(); oc.moveTo(xs[p], ys[p]); oc.lineTo(xs[q], ys[q]); oc.stroke();
+        buckets[Math.min(NB, Math.max(1, Math.round(al * NB)))].push(p, q);
+      }
+      for (let k = 1; k <= NB; k++) {
+        const arr = buckets[k];
+        if (!arr.length) continue;
+        oc.strokeStyle = `rgba(8,10,14,${(k / NB).toFixed(3)})`;
+        oc.beginPath();
+        for (let i = 0; i < arr.length; i += 2) { const a = arr[i], b = arr[i + 1]; oc.moveTo(xs[a], ys[a]); oc.lineTo(xs[b], ys[b]); }
+        oc.stroke();
       }
       if (state.facetGoldLine) {
         oc.lineWidth = Math.max(.5, lw * .5);
+        oc.strokeStyle = 'rgba(222,182,92,.9)';
+        oc.beginPath();
         for (const [p, q, t1, t2] of edgeMap.values()) {
           const dt = t2 >= 0 ? Math.abs(tone[t1] - tone[t2]) : 0;
           const gl = (t2 >= 0 && (isGold[t1] || isGold[t2])) || (dt > 60 && H(p * 131 + q, 5) < .55);
           if (!gl) continue;
-          oc.strokeStyle = 'rgba(222,182,92,.9)';
-          oc.beginPath(); oc.moveTo(xs[p], ys[p]); oc.lineTo(xs[q], ys[q]); oc.stroke();
+          oc.moveTo(xs[p], ys[p]); oc.lineTo(xs[q], ys[q]);
         }
+        oc.stroke();
       }
     }
 
@@ -1220,7 +1243,9 @@ input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
   }
 
   // Constrói a pintura base (cara): Kuwahara em 2 passes + pinceladas na direção dos traços + detalhe da foto
-  function paintBuild(px, w, h, r, S, D) {
+  let paintPrepCache = null;
+  // etapa cara e que não depende de pinceladas/nitidez: Kuwahara + campo de orientação (fica em cache)
+  function paintPrep(px, w, h, r) {
     let cur = paintKuwahara(px, w, h, r);
     cur = paintKuwahara(cur, w, h, Math.max(2, Math.round(r * .55)));
     const n = w * h;
@@ -1246,6 +1271,14 @@ input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
       mag[p] = Math.sqrt(tt); msum += mag[p];
     }
     const meanMag = msum / n;
+    return { cur, ang, coh, mag, meanMag };
+  }
+
+  function paintBuild(px, w, h, r, S, D, fp) {
+    const pk = [w, h, r, fp].join('|');
+    if (!paintPrepCache || paintPrepCache.key !== pk) paintPrepCache = { key: pk, P: paintPrep(px, w, h, r) };
+    const { cur, ang, coh, mag, meanMag } = paintPrepCache.P;
+    const n = w * h;
 
     const cv = document.createElement('canvas');
     cv.width = w; cv.height = h;
@@ -1256,7 +1289,7 @@ input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
       let seed = (w * 73856093 ^ h * 19349663 ^ r * 83492791) >>> 0;
       const rnd = () => ((seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296);
       const bs = Math.max(2, r * 1.3);
-      const cnt = Math.min(130000, Math.round(n / (bs * bs) * (.5 + 2.2 * S)));
+      const cnt = Math.min(draftMode ? 24000 : 130000, Math.round(n / (bs * bs) * (.5 + 2.2 * S)));
       const al = (.3 + .5 * S).toFixed(2);
       c.lineCap = 'round';
       const stroke = (x, y, wd, len) => {
@@ -1271,7 +1304,7 @@ input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
       for (let i = 0; i < cnt; i++)
         stroke(rnd() * (w - 1), rnd() * (h - 1), bs * (.8 + .6 * rnd()), bs * 2.6 * (.6 + .8 * rnd()));
       // pinceladas finas só onde há traços (olhos, sobrancelhas, boca, cabelo)
-      const cnt2 = Math.round(cnt * .7);
+      const cnt2 = Math.round(cnt * (draftMode ? .3 : .7));
       let done = 0;
       for (let t = 0; t < cnt2 * 4 && done < cnt2; t++) {
         const x = rnd() * (w - 1), y = rnd() * (h - 1);
@@ -1368,7 +1401,7 @@ input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
   function applyPaint(full = false) {
     if (!state.paint) return;
     const src = clone(canvas), sw = src.width, sh = src.height;
-    const maxSide = full ? 1800 : 1000;
+    const maxSide = full ? 1800 : (draftMode ? DRAFT_SIDE : 1000);
     const sc = Math.min(1, maxSide / Math.max(sw, sh));
     const w = Math.max(16, Math.round(sw * sc)), h = Math.max(16, Math.round(sh * sc));
     const work = document.createElement('canvas');
@@ -1384,7 +1417,7 @@ input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
     const key = [w, h, r, state.paintStroke, state.paintDetail, fp].join('|');
     let base;
     if (paintCache && paintCache.key === key) base = paintCache.base;
-    else { base = paintBuild(px, w, h, r, state.paintStroke / 100, state.paintDetail / 100); paintCache = { key, base }; }
+    else { base = paintBuild(px, w, h, r, state.paintStroke / 100, state.paintDetail / 100, fp); paintCache = { key, base }; }
 
     const out = document.createElement('canvas');
     out.width = w; out.height = h;
@@ -1592,7 +1625,7 @@ input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
 
   function applyArtDecoPro(full=false){
     if(!state.artdecoPro)return;
-    const src=clone(canvas),sw=src.width,sh=src.height,max=full?Math.max(sw,sh):1050,sc=Math.min(1,max/Math.max(sw,sh));
+    const src=clone(canvas),sw=src.width,sh=src.height,max=full?Math.max(sw,sh):(draftMode?DRAFT_SIDE:1050),sc=Math.min(1,max/Math.max(sw,sh));
     const w=Math.max(1,Math.round(sw*sc)),h=Math.max(1,Math.round(sh*sc)),work=document.createElement('canvas');work.width=w;work.height=h;
     const wc=work.getContext('2d',{willReadFrequently:true});wc.drawImage(src,0,0,w,h);
     const im=wc.getImageData(0,0,w,h),d=im.data,out=new Uint8ClampedArray(d),gray=new Float32Array(w*h);
@@ -1619,7 +1652,7 @@ input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
 
   function applyArtDeco(full=false){
     if(!state.artdeco)return;
-    const src=clone(canvas),sw=src.width,sh=src.height,max=full?Math.max(sw,sh):1000,sc=Math.min(1,max/Math.max(sw,sh));
+    const src=clone(canvas),sw=src.width,sh=src.height,max=full?Math.max(sw,sh):(draftMode?DRAFT_SIDE:1000),sc=Math.min(1,max/Math.max(sw,sh));
     const w=Math.max(1,Math.round(sw*sc)),h=Math.max(1,Math.round(sh*sc)),work=document.createElement('canvas');work.width=w;work.height=h;
     const wc=work.getContext('2d',{willReadFrequently:true});wc.drawImage(src,0,0,w,h);const im=wc.getImageData(0,0,w,h),d=im.data,o=new Uint8ClampedArray(d),g=new Float32Array(w*h);
     const lv=Math.max(4,state.decoColors|0),step=255/(lv-1);
@@ -1636,7 +1669,7 @@ input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
     if (!state.geometric) return;
     const source = clone(canvas);
     const sw = source.width, sh = source.height;
-    const maxSide = full ? Math.max(sw, sh) : 1100;
+    const maxSide = full ? Math.max(sw, sh) : (draftMode ? DRAFT_SIDE : 1100);
     const scale = Math.min(1, maxSide / Math.max(sw, sh));
     const work = document.createElement('canvas');
     work.width = Math.max(1, Math.round(sw * scale)); work.height = Math.max(1, Math.round(sh * scale));
@@ -1705,7 +1738,7 @@ input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
 
   function applyMosaic() {
     if (!state.mosaic) return;
-    const block = Math.max(2, Math.round(2 + state.mosaic * 0.78));
+    const block = Math.max(2, Math.round((2 + state.mosaic * 0.78) * drawScale));
     const temp = document.createElement('canvas');
     temp.width = Math.max(1, Math.ceil(canvas.width / block));
     temp.height = Math.max(1, Math.ceil(canvas.height / block));
@@ -1789,21 +1822,34 @@ input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
   function render(full = false) {
     if (!loaded) return;
     const t = performance.now();
-    base();
-    if (state.facefacet) {
-      applyFacet(full);
-    } else if (state.paint) {
-      applyPaint(full);
-    } else {
-      cartoon(full);
-      applyArtDecoPro(full);
-      applyArtDeco(full);
-      applyGeometric(full);
+    const useDraft = draftMode && !full;
+    const mainCanvas = canvas, mainCtx = ctx;
+    if (useDraft) {
+      drawScale = Math.min(1, DRAFT_SIDE / Math.max(original.width, original.height));
+      canvas = draftCanvas; ctx = draftCtx;
+    } else drawScale = 1;
+    try {
+      base();
+      if (state.facefacet) {
+        applyFacet(full);
+      } else if (state.paint) {
+        applyPaint(full);
+      } else {
+        cartoon(full);
+        applyArtDecoPro(full);
+        applyArtDeco(full);
+        applyGeometric(full);
+      }
+      applyMosaic();
+      applyGrain();
+      applyArtEffects();
+      applyScene();
+    } finally {
+      canvas = mainCanvas; ctx = mainCtx; drawScale = 1;
     }
-    applyMosaic();
-    applyGrain();
-    applyArtEffects();
-    applyScene();
+    // prévia do arraste: mostra a cópia pequena por cima; ao renderizar na qualidade normal, volta ao canvas principal
+    draftCanvas.style.display = useDraft ? 'block' : 'none';
+    mainCanvas.style.visibility = useDraft ? 'hidden' : 'visible';
     layoutCanvas();
     $('#status').textContent = (state.paint && !state.facefacet)
       ? `Pintura processada em ${Math.round(performance.now() - t)} ms${full ? ' (qualidade máxima)' : ' (prévia)'}`
@@ -1816,13 +1862,56 @@ input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
         : 'Pronto para editar.';
   }
 
+  // ---- Sliders suaves: prévia leve a cada quadro durante o arraste; qualidade normal ao soltar ----
+  const DRAFT_SIDE = 480;
+  let draftMode = false, sliderActive = false, draftPending = 0, draftDirty = false, sliderTimer = 0;
+
+  function fillRange(el) {
+    const mn = +el.min || 0, mx = +el.max || 100;
+    el.style.setProperty('--p', Math.max(0, Math.min(100, (el.value - mn) / (mx - mn) * 100)) + '%');
+  }
+  function fillAllRanges() { $$('input[type=range]').forEach(fillRange); }
+
   function scheduleRender(delay = 110) {
+    if (sliderActive && loaded) {
+      if (!draftPending) draftPending = requestAnimationFrame(() => {
+        draftPending = 0;
+        draftMode = true;
+        try { render(false); } finally { draftMode = false; }
+        draftDirty = true;
+      });
+      return;
+    }
     clearTimeout(renderTimer);
     cancelAnimationFrame(renderFrame);
     renderTimer = setTimeout(() => {
       renderFrame = requestAnimationFrame(() => render(false));
     }, delay);
   }
+
+  function settleRender() {
+    clearTimeout(sliderTimer);
+    sliderActive = false;
+    if (draftPending) { cancelAnimationFrame(draftPending); draftPending = 0; }
+    if (draftDirty) {
+      draftDirty = false;
+      cancelAnimationFrame(renderFrame);
+      renderFrame = requestAnimationFrame(() => render(false));
+    }
+  }
+
+  // captura antes dos handlers de cada slider: marca "arrastando" e atualiza o preenchimento do trilho
+  document.addEventListener('input', e => {
+    const t = e.target;
+    if (!t || t.type !== 'range') return;
+    fillRange(t);
+    sliderActive = true;
+    clearTimeout(sliderTimer);
+    sliderTimer = setTimeout(settleRender, 220);
+  }, true);
+  document.addEventListener('change', e => {
+    if (e.target && e.target.type === 'range') settleRender();
+  }, true);
 
   function fit() {
     if (!loaded) return;
@@ -2973,6 +3062,7 @@ input[type=range]{width:100%;accent-color:var(--accent);cursor:pointer}
 
   // ---- Inicialização ----
   loadPrefs();
+  fillAllRanges();
   loadColors();
   buttons();
 })();
